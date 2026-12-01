@@ -1,0 +1,19 @@
+{
+    "name": "CozyGame.Editor",
+    "rootNamespace": "CozyGame.Editor",
+    "references": [
+        "GUID:c3c1417c78c0372449825ee599cb4cd1",
+        "GUID:a7dd7ce414035264fabb69c663ab3f12"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

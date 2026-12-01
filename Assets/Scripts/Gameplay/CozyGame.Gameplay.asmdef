@@ -1,0 +1,16 @@
+{
+    "name": "CozyGame.Gameplay",
+    "rootNamespace": "CozyGame.Gameplay",
+    "references": [
+        "GUID:c3c1417c78c0372449825ee599cb4cd1"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

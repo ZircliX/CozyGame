@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f9bf99dfb67244ba8a77e670400e05cc, type: 3}
+  m_Name: SingletonSettings
+  m_EditorClassIdentifier: Helteix.Singletons.Runtime::Helteix.Singletons.SingletonSettings
+  <WindowRefreshRate>k__BackingField: 2
+  <ServiceInstanceBehaviour>k__BackingField: 1
+  <PrefabReferences>k__BackingField:
+  - singletonType:
+      guid: 
+      isNativeType: 0
+    referenceType: 0
+    assetRef:
+      rid: 5571113325496631702
+  references:
+    version: 2
+    RefIds:
+    - rid: 5571113325496631702
+      type: {class: PrefabReference, ns: Helteix.Singletons.PrefabMapping, asm: Helteix.Singletons.Runtime}
+      data:
+        prefab: {fileID: 0}

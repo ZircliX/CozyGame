@@ -2,7 +2,8 @@
     "name": "CozyGame.Gameplay",
     "rootNamespace": "CozyGame.Gameplay",
     "references": [
-        "GUID:c3c1417c78c0372449825ee599cb4cd1"
+        "GUID:c3c1417c78c0372449825ee599cb4cd1",
+        "GUID:75469ad4d38634e559750d17036d5f7c"
     ],
     "includePlatforms": [],
     "excludePlatforms": [],

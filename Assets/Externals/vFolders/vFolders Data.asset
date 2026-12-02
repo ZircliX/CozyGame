@@ -24,15 +24,19 @@ MonoBehaviour:
     - a90a105f5022bfe46823b4f6e297db08
     - 0857a3f4863816e44957bb7130e5e4b9
     - 197de942bb2fe1142964643a46f03549
+    - e13141fc6797dea47b9830593170bf8a
+    - 7fc2a7aea5bf2ee458e00fe10cff2874
+    - 9285f0c6f70052f46901188842d2995b
+    - 49e35db48a6286842b7efbd7948a0803
     values:
     - iconNameOrGuid: SceneAsset Icon
-      colorIndex: 0
+      colorIndex: 3
       isIconRecursive: 1
-      isColorRecursive: 0
+      isColorRecursive: 1
     - iconNameOrGuid: cs Script Icon
-      colorIndex: 0
+      colorIndex: 4
       isIconRecursive: 1
-      isColorRecursive: 0
+      isColorRecursive: 1
     - iconNameOrGuid: P4_AddedLocal
       colorIndex: 0
       isIconRecursive: 1
@@ -42,9 +46,9 @@ MonoBehaviour:
       isIconRecursive: 1
       isColorRecursive: 0
     - iconNameOrGuid: ScriptableObject Icon
-      colorIndex: 0
+      colorIndex: 2
       isIconRecursive: 1
-      isColorRecursive: 0
+      isColorRecursive: 1
     - iconNameOrGuid: Material Icon
       colorIndex: 0
       isIconRecursive: 1
@@ -54,15 +58,31 @@ MonoBehaviour:
       isIconRecursive: 1
       isColorRecursive: 0
     - iconNameOrGuid: Prefab Icon
-      colorIndex: 0
+      colorIndex: 6
       isIconRecursive: 1
-      isColorRecursive: 0
+      isColorRecursive: 1
     - iconNameOrGuid: ScriptableObject Icon
-      colorIndex: 0
+      colorIndex: 2
       isIconRecursive: 1
-      isColorRecursive: 0
+      isColorRecursive: 1
     - iconNameOrGuid: Texture Icon
       colorIndex: 0
       isIconRecursive: 1
       isColorRecursive: 0
+    - iconNameOrGuid: Shader Icon
+      colorIndex: 0
+      isIconRecursive: 1
+      isColorRecursive: 0
+    - iconNameOrGuid: ExitNode Icon
+      colorIndex: 0
+      isIconRecursive: 1
+      isColorRecursive: 0
+    - iconNameOrGuid: UnityEditor.GameView
+      colorIndex: 0
+      isIconRecursive: 1
+      isColorRecursive: 0
+    - iconNameOrGuid: 
+      colorIndex: 6
+      isIconRecursive: 0
+      isColorRecursive: 1
   bookmarks: []

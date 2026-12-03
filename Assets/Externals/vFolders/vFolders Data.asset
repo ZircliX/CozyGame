@@ -84,5 +84,5 @@ MonoBehaviour:
     - iconNameOrGuid: 
       colorIndex: 6
       isIconRecursive: 0
-      isColorRecursive: 1
+      isColorRecursive: 0
   bookmarks: []

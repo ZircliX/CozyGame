@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ClaudeCodeEditorTabs">
+    <option name="activeSessionId" value="c4f76b54-61fc-44cc-9756-d40296a89391" />
+    <option name="openSessionIds">
+      <list>
+        <option value="c4f76b54-61fc-44cc-9756-d40296a89391" />
+      </list>
+    </option>
+    <option name="sessionPaths">
+      <map>
+        <entry key="c4f76b54-61fc-44cc-9756-d40296a89391" value="/sessions/d33f1081-9d24-4d91-ac75-6351d06668c8" />
+      </map>
+    </option>
+    <option name="sessionTitles">
+      <map>
+        <entry key="c4f76b54-61fc-44cc-9756-d40296a89391" value="PlayerMovement.cs : le joueur qui vole au démarrag" />
+      </map>
+    </option>
+  </component>
+</project>

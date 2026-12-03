@@ -6,6 +6,7 @@ namespace CozyGame.Gameplay.Camera
     public class PlayerCam : MonoBehaviour
     {
         [SerializeField] private Transform cameraTransform;
+        [SerializeField] private Transform orientation;
 
         [Header("Sensitivity")]
         [SerializeField] private float mouseSensitivity = 0.1f;   // degrés par pixel
@@ -55,6 +56,7 @@ namespace CozyGame.Gameplay.Camera
             currentRotation.x += invertY ? delta.y : -delta.y;
             currentRotation.x = Mathf.Clamp(currentRotation.x, minPitch, maxPitch);
 
+            orientation.eulerAngles = currentRotation;
             cameraTransform.localRotation = Quaternion.Euler(currentRotation.x, currentRotation.y, 0f);
         }
 

@@ -2,7 +2,7 @@
 
 namespace CozyGame.Core
 {
-    [CreateAssetMenu(fileName = "GameMetrics", menuName = "ScriptableObjects/GameMetrics", order = 1)]
+    [CreateAssetMenu(fileName = "GameMetrics", menuName = "CozyGame/GameMetrics", order = 1)]
     public class GameMetrics : ScriptableObject
     {
         public static GameMetrics Global => GameController.GameMetrics;

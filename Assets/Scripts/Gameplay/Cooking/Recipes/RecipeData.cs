@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace CozyGame.Gameplay.Recipes
+namespace CozyGame.Gameplay.Cooking
 {
     [CreateAssetMenu(fileName = "New Recipe", menuName = "CozyGame/Recipe")]
     public class RecipeData : ScriptableObject

@@ -1,0 +1,131 @@
+using System;
+using CozyGame.Gameplay.Character;
+using UnityEngine;
+
+namespace CozyGame.Gameplay.Interaction
+{
+    /// <summary>
+    /// Objet que le joueur peut prendre en main et poser dans un <see cref="ItemSlot"/>. Pas de physique libre :
+    /// lâché (clic droit) ou utilisé, il retourne seul à son emplacement d'origine,
+    /// ou disparaît s'il a été créé par une <see cref="ItemSource"/>.
+    /// </summary>
+    public class Carryable : MonoBehaviour, IInteractable
+    {
+        [Tooltip("Durée du retour à l'emplacement d'origine.")]
+        [SerializeField, Min(0f)] private float returnDuration = 0.35f;
+
+        private Collider[] colliders;
+        private Transform homeParent;
+        private Vector3 homePosition;
+        private Quaternion homeRotation;
+        private bool despawnOnRelease;
+
+        internal ICarryHolder Holder { get; private set; }
+
+        public bool IsHeld => Holder is Hands;
+        public ItemSlot Slot => Holder as ItemSlot;
+        public bool IsReturning { get; private set; }
+
+        /// <summary>Appelé quand l'objet est lâché, juste avant qu'il reparte à sa place ou disparaisse.</summary>
+        public event Action<Carryable> Released;
+
+        private void Awake()
+        {
+            colliders = GetComponentsInChildren<Collider>(true);
+            homeParent = transform.parent;
+            transform.GetLocalPositionAndRotation(out homePosition, out homeRotation);
+
+            // L'objet est toujours tenu, posé ou à sa place : un Rigidbody éventuel ne doit pas le faire tomber.
+            if (TryGetComponent(out Rigidbody body))
+                body.isKinematic = true;
+        }
+
+        private void OnDestroy() => Detach();
+
+        public bool CanInteract(PlayerInteraction interactor) => !IsHeld && !IsReturning && !interactor.Hands.IsHolding;
+
+        public void Interact(PlayerInteraction interactor) => interactor.Hands.PickUp(this);
+
+        /// <summary>Crée un exemplaire qui disparaîtra (au lieu de retourner à sa place) quand il sera lâché ou utilisé.</summary>
+        public static Carryable Spawn(Carryable prefab, Vector3 position, Quaternion rotation)
+        {
+            Carryable item = Instantiate(prefab, position, rotation);
+            item.despawnOnRelease = true;
+            return item;
+        }
+
+        /// <summary>Lâché ou utilisé : retourne seul à son emplacement d'origine, ou disparaît s'il vient d'une source.</summary>
+        public void Release()
+        {
+            Detach();
+            Released?.Invoke(this);
+
+            if (despawnOnRelease)
+                Destroy(gameObject);
+            else
+                _ = ReturnHomeAsync();
+        }
+
+        /// <summary>Appelé par <see cref="Hands"/> et <see cref="ItemSlot"/> : accroche l'objet à son nouveau détenteur.</summary>
+        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled)
+        {
+            Detach();
+            IsReturning = false;
+            Holder = holder;
+
+            // Objet porté : sans collider, il ne bloque pas le rayon du joueur.
+            SetColliders(collidersEnabled);
+            transform.SetParent(anchor, true);
+            transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+        }
+
+        private async Awaitable ReturnHomeAsync()
+        {
+            IsReturning = true;
+            SetColliders(false);
+            transform.SetParent(homeParent, true);
+            transform.GetLocalPositionAndRotation(out Vector3 startPosition, out Quaternion startRotation);
+
+            try
+            {
+                for (float time = 0f; time < returnDuration; time += Time.deltaTime)
+                {
+                    float t = Mathf.SmoothStep(0f, 1f, time / returnDuration);
+                    transform.SetLocalPositionAndRotation(
+                        Vector3.Lerp(startPosition, homePosition, t),
+                        Quaternion.Slerp(startRotation, homeRotation, t));
+
+                    await Awaitable.NextFrameAsync(destroyCancellationToken);
+
+                    // Repris en route (AttachTo) : on abandonne le retour.
+                    if (!IsReturning)
+                        return;
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
+
+            transform.SetLocalPositionAndRotation(homePosition, homeRotation);
+            SetColliders(true);
+            IsReturning = false;
+        }
+
+        private void Detach()
+        {
+            if (Holder == null)
+                return;
+
+            ICarryHolder previous = Holder;
+            Holder = null;
+            previous.OnItemRemoved(this);
+        }
+
+        private void SetColliders(bool isEnabled)
+        {
+            foreach (Collider itemCollider in colliders)
+                itemCollider.enabled = isEnabled;
+        }
+    }
+}

@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dedf0d8ba2ff9946ad764060f48b4c6, type: 3}
+  m_Name: Eggnog
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.RecipeData
+  <Name>k__BackingField: Lait de poule
+  <Description>k__BackingField: 'Chauffe Lait : verser la bouteille de lait, lancer la chauffe, remplir une tasse puis y ajouter un œuf, du sucre et des épices.'
+  <RequiredLevel>k__BackingField: 0
+  <Ingredients>k__BackingField:
+  - {fileID: 11400000, guid: 68881e338576f5046bef518cf900edbb, type: 2}
+  - {fileID: 11400000, guid: a56cc9321ef04c4881ab079053e3f0c7, type: 2}
+  - {fileID: 11400000, guid: b3a44682a6584a99b87569138d224542, type: 2}
+  - {fileID: 11400000, guid: f8c1463d613347b5b9288a252200fd72, type: 2}

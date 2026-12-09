@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6dedf0d8ba2ff9946ad764060f48b4c6, type: 3}
-  m_Name: Cup of Coffee
-  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Recipes.RecipeData
-  <Name>k__BackingField: Cup of Coffee
-  <Description>k__BackingField: 
+  m_Name: Hot Cider
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.RecipeData
+  <Name>k__BackingField: Cidre chaud
+  <Description>k__BackingField: 'Marmite : verser la bouteille de cidre, lancer la chauffe, puis remplir une tasse.'
   <RequiredLevel>k__BackingField: 0
   <Ingredients>k__BackingField:
-  - {fileID: 11400000, guid: c3389e2e76b1db143a5b372c9aa3b0c7, type: 2}
+  - {fileID: 11400000, guid: 5dbf3777057946d796af6d57c90ca9ff, type: 2}

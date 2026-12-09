@@ -17,3 +17,5 @@ MonoBehaviour:
   <WorkDuration>k__BackingField: 3
   <AcceptedIngredients>k__BackingField:
   - {fileID: 11400000, guid: 4b7ddf805bd329b4691fadc15349969a, type: 2}
+  - {fileID: 11400000, guid: 5dbf3777057946d796af6d57c90ca9ff, type: 2}
+  - {fileID: 11400000, guid: 2f10945402c34c85997e046e7ebf62e2, type: 2}

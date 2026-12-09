@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Cream
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
   <Name>k__BackingField: Chantilly
-  <RequiredLevel>k__BackingField: 0
+  <RequiredLevel>k__BackingField: 1
   <Visual>k__BackingField: {fileID: 7326036587235424782, guid: ee21f4add7eb06b4fa52559fe0cfc4aa, type: 3}

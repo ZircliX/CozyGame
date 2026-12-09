@@ -1,20 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="23274678-6bb6-4f1e-8335-a79c9e84bb8b" />
+    <option name="activeSessionId" value="e0d150d9-8b12-4774-a2f6-94ba551d19b5" />
     <option name="openSessionIds">
       <list>
         <option value="23274678-6bb6-4f1e-8335-a79c9e84bb8b" />
+        <option value="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" />
+        <option value="e0d150d9-8b12-4774-a2f6-94ba551d19b5" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="/sessions/113a53aa-7709-4906-95d3-6d3101cd2619" />
+        <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="/sessions/66fff30c-ee0d-4318-b233-803b41d2d108" />
+        <entry key="e0d150d9-8b12-4774-a2f6-94ba551d19b5" value="/sessions/4a368716-1a4c-4015-9ffa-ec4708aa29bd" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="Container.cs et système de cuisine" />
+        <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="Accès au tableau Miro" />
+        <entry key="e0d150d9-8b12-4774-a2f6-94ba551d19b5" value="Erreur git add Permission denied FSTimeGet" />
       </map>
     </option>
   </component>

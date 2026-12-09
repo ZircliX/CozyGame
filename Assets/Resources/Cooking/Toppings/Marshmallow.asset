@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 977a4c2c1345408d9e88d87529ea4dbb, type: 3}
   m_Name: Marshmallow
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
-  <Name>k__BackingField: Marshmallow
+  <Name>k__BackingField: Guimauves
   <RequiredLevel>k__BackingField: 0
   <Visual>k__BackingField: {fileID: 4658032088820675076, guid: eface9b1d3a1c7f49a1375a1828f9d57, type: 3}

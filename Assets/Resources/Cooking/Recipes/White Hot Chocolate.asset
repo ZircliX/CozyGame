@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6dedf0d8ba2ff9946ad764060f48b4c6, type: 3}
+  m_Name: White Hot Chocolate
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.RecipeData
+  <Name>k__BackingField: Chocolat chaud blanc
+  <Description>k__BackingField: 'Chauffe Lait : verser la bouteille de lait, lancer la chauffe, remplir une tasse puis y ajouter du chocolat blanc en poudre.'
+  <RequiredLevel>k__BackingField: 0
+  <Ingredients>k__BackingField:
+  - {fileID: 11400000, guid: 68881e338576f5046bef518cf900edbb, type: 2}
+  - {fileID: 11400000, guid: 4f89f10ad93f4e958431e599e3ea3f52, type: 2}

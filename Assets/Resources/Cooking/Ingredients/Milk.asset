@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.IngredientData
   <Name>k__BackingField: Lait
   <RequiredLevel>k__BackingField: 0
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: 2ab8149ec4775284bada96c1b85b4a09, type: 2}

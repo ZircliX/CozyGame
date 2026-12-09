@@ -57,10 +57,13 @@ namespace CozyGame.Gameplay.Cooking
                 Fill(cup);
         }
 
-        /// <summary>Les toppings vont sur la tasse, pas dans la machine. Liste vide dans les données = tout le reste est accepté.</summary>
+        /// <summary>
+        /// Les toppings et les ajouts (poudre, œuf...) vont dans la tasse, pas dans la machine.
+        /// Liste vide dans les données = toutes les bouteilles sont acceptées.
+        /// </summary>
         public bool Accepts(IngredientData ingredient)
         {
-            if (ingredient == null || ingredient is ToppingData)
+            if (ingredient == null || ingredient is ToppingData or CupAdditionData)
                 return false;
 
             IngredientData[] accepted = data.AcceptedIngredients;

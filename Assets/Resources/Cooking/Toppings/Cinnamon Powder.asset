@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
   <Name>k__BackingField: Cannelle en poudre
   <RequiredLevel>k__BackingField: 0
-  <Visual>k__BackingField: {fileID: 0}
+  <Visual>k__BackingField: {fileID: 7277336373382865751, guid: 7f7b98047bafd0b448a8e0dcc6078e99, type: 3}

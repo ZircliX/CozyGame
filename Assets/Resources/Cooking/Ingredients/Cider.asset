@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.IngredientData
   <Name>k__BackingField: Cidre
   <RequiredLevel>k__BackingField: 0
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: d1a5903867c8f0a4a8a94c3fe36dad11, type: 2}

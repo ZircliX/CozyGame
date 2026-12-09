@@ -11,6 +11,7 @@ namespace CozyGame.Gameplay.Cooking
     /// Le transport est géré par <see cref="Carryable"/>, le contenu ici.
     /// <list type="bullet">
     /// <item>Clic gauche avec un topping en main : le dépose (plusieurs possibles).</item>
+    /// <item>Clic gauche avec un ajout en main (poudre, œuf, sucre, épices) : l'ajoute à la boisson, si la tasse est déjà remplie.</item>
     /// <item>Clic droit maintenu en visant la tasse : retire tous les toppings.</item>
     /// <item>Lâchée (clic droit en la tenant) : la boisson est jetée.</item>
     /// </list>
@@ -40,9 +41,7 @@ namespace CozyGame.Gameplay.Cooking
 
         // La tasse n'est visable que posée : une tasse tenue n'a plus de collider actif.
         public bool CanInteract(PlayerInteraction interactor) =>
-            interactor.Hands.TryGetHeld(out Ingredient ingredient)
-            && ingredient.Data is ToppingData
-            && CanAdd(ingredient.Data);
+            interactor.Hands.TryGetHeld(out Ingredient ingredient) && CanReceive(ingredient.Data);
 
         public void Interact(PlayerInteraction interactor)
         {
@@ -50,9 +49,17 @@ namespace CozyGame.Gameplay.Cooking
                 return;
 
             TryAdd(ingredient.Data);
-            // Le topping tenu est maintenant dans la tasse : l'objet en main disparaît.
+            // L'ingrédient tenu est maintenant dans la tasse : l'objet en main disparaît.
             ingredient.Carryable.Release();
         }
+
+        // Ce que le joueur dépose à la main. Les bouteilles, elles, vont dans une machine.
+        private bool CanReceive(IngredientData item) => item switch
+        {
+            ToppingData => CanAdd(item),
+            CupAdditionData => ingredients.Count > 0 && CanAdd(item),
+            _ => false,
+        };
 
         public bool CanHoldInteract(PlayerInteraction interactor) => toppings.Count > 0;
 

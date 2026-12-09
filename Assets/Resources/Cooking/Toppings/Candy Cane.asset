@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 977a4c2c1345408d9e88d87529ea4dbb, type: 3}
   m_Name: Candy Cane
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
-  <Name>k__BackingField: 'Sucre d''orge'
+  <Name>k__BackingField: Sucre d'orge
   <RequiredLevel>k__BackingField: 0
-  <Visual>k__BackingField: {fileID: 0}
+  <Visual>k__BackingField: {fileID: 7424256279697051938, guid: f9245b4ee5b8bfc4a99142ef95ce3ec5, type: 3}

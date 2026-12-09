@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
   <Name>k__BackingField: Copeaux de chocolat
   <RequiredLevel>k__BackingField: 0
-  <Visual>k__BackingField: {fileID: 0}
+  <Visual>k__BackingField: {fileID: 2651292400300296525, guid: d2fbdfc92be397d459b76a3ef0439ed9, type: 3}

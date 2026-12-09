@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 977a4c2c1345408d9e88d87529ea4dbb, type: 3}
   m_Name: Cinnamon Stick
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
-  <Name>k__BackingField: Cannelle en bâton
+  <Name>k__BackingField: "Cannelle en b\xE2ton"
   <RequiredLevel>k__BackingField: 1
-  <Visual>k__BackingField: {fileID: 0}
+  <Visual>k__BackingField: {fileID: 287630790084221293, guid: 8a75424971e24fd41998a8ca2c81f41b, type: 3}

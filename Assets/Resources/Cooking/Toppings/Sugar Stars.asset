@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 977a4c2c1345408d9e88d87529ea4dbb, type: 3}
   m_Name: Sugar Stars
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.ToppingData
-  <Name>k__BackingField: Étoiles en sucre
+  <Name>k__BackingField: "\xC9toiles en sucre"
   <RequiredLevel>k__BackingField: 0
-  <Visual>k__BackingField: {fileID: 0}
+  <Visual>k__BackingField: {fileID: 5904498252261792621, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}

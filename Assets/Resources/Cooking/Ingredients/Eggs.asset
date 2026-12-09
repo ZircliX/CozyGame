@@ -9,8 +9,8 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8df018fb566c7344d9ace3e548d54aa5, type: 3}
+  m_Script: {fileID: 11500000, guid: cacdcf193ed54134bbfc2507df15ede8, type: 3}
   m_Name: Eggs
-  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.IngredientData
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.CupAdditionData
   <Name>k__BackingField: Œufs
   <RequiredLevel>k__BackingField: 0

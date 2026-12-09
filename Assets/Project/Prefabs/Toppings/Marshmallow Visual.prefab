@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2599217566301132494}
   - component: {fileID: 6519688104866192558}
   m_Layer: 0
-  m_Name: Marshmallow_Visuel
+  m_Name: Marshmallow Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

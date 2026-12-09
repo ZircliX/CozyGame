@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.IngredientData
   <Name>k__BackingField: Jus de pomme
   <RequiredLevel>k__BackingField: 0
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: d76d5dba59c8a824a8170635648a356c, type: 2}

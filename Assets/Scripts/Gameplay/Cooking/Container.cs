@@ -48,7 +48,10 @@ namespace CozyGame.Gameplay.Cooking
             if (!CanInteract(interactor) || !interactor.Hands.TryGetHeld(out Ingredient ingredient))
                 return;
 
-            TryAdd(ingredient.Data);
+            // Compté ici et non dans TryAdd, que la machine appelle aussi pour remplir la tasse.
+            if (TryAdd(ingredient.Data))
+                CookingEvents.RaiseIngredientUsed(ingredient.Data);
+
             // L'ingrédient tenu est maintenant dans la tasse : l'objet en main disparaît.
             ingredient.Carryable.Release();
         }

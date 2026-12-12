@@ -8,7 +8,8 @@ namespace CozyGame.Gameplay.Cooking
     /// <summary>
     /// Marmite (ou toute machine du même principe), pilotée par son <see cref="MachineData"/> :
     /// <list type="number">
-    /// <item><b>Empty</b> : clic avec une bouteille en main → elle est versée (la bouteille retourne à sa place).</item>
+    /// <item><b>Empty</b> : clic avec une bouteille en main → elle est versée (la bouteille retourne à sa place).
+    /// Machine avec un <see cref="MachineData.BuiltInIngredient"/> (chauffe-lait) : un simple clic lance la chauffe.</item>
     /// <item><b>Working</b> : chauffe pendant <see cref="MachineData.WorkDuration"/> secondes.</item>
     /// <item><b>Ready</b> : clic avec une tasse vide en main → la tasse est remplie et la machine redevient vide.</item>
     /// </list>
@@ -40,7 +41,8 @@ namespace CozyGame.Gameplay.Cooking
 
             return State switch
             {
-                MachineState.Empty => interactor.Hands.TryGetHeld(out Ingredient bottle) && Accepts(bottle.Data),
+                MachineState.Empty => data.BuiltInIngredient != null
+                    || (interactor.Hands.TryGetHeld(out Ingredient bottle) && Accepts(bottle.Data)),
                 MachineState.Ready => interactor.Hands.TryGetHeld(out Container cup) && CanFill(cup),
                 _ => false,
             };
@@ -51,7 +53,9 @@ namespace CozyGame.Gameplay.Cooking
             if (!CanInteract(interactor))
                 return;
 
-            if (State == MachineState.Empty && interactor.Hands.TryGetHeld(out Ingredient bottle))
+            if (State == MachineState.Empty && data.BuiltInIngredient != null)
+                StartWork(data.BuiltInIngredient);
+            else if (State == MachineState.Empty && interactor.Hands.TryGetHeld(out Ingredient bottle))
                 Pour(bottle);
             else if (State == MachineState.Ready && interactor.Hands.TryGetHeld(out Container cup))
                 Fill(cup);
@@ -60,10 +64,11 @@ namespace CozyGame.Gameplay.Cooking
         /// <summary>
         /// Les toppings et les ajouts (poudre, œuf...) vont dans la tasse, pas dans la machine.
         /// Liste vide dans les données = toutes les bouteilles sont acceptées.
+        /// Une machine qui fournit son propre ingrédient (chauffe-lait) n'accepte aucune bouteille.
         /// </summary>
         public bool Accepts(IngredientData ingredient)
         {
-            if (ingredient == null || ingredient is ToppingData or CupAdditionData)
+            if (ingredient == null || ingredient is ToppingData or CupAdditionData || data.BuiltInIngredient != null)
                 return false;
 
             IngredientData[] accepted = data.AcceptedIngredients;
@@ -74,8 +79,14 @@ namespace CozyGame.Gameplay.Cooking
 
         private void Pour(Ingredient bottle)
         {
-            Content = bottle.Data;
             bottle.Carryable.Release();
+            StartWork(bottle.Data);
+        }
+
+        private void StartWork(IngredientData content)
+        {
+            Content = content;
+            CookingEvents.RaiseIngredientUsed(content);
             _ = WorkAsync();
         }
 

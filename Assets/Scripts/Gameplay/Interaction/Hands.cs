@@ -9,6 +9,10 @@ namespace CozyGame.Gameplay.Interaction
         [Tooltip("Point devant la caméra où l'objet porté est accroché. À placer hors de la capsule du CharacterController.")]
         [SerializeField] private Transform holdPoint;
 
+        [Tooltip("Tourne l'objet porté vers l'œil (le parent du point de prise) : le point étant décalé sur le côté, " +
+                 "un objet aligné sur la caméra serait vu de biais.")]
+        [SerializeField] private bool faceViewer = true;
+
         public Carryable Held { get; private set; }
         public bool IsHolding => Held != null;
 
@@ -30,7 +34,7 @@ namespace CozyGame.Gameplay.Interaction
             if (IsHolding || item == null || item.IsHeld)
                 return false;
 
-            item.AttachTo(this, holdPoint, collidersEnabled: false);
+            item.AttachTo(this, holdPoint, collidersEnabled: false, ViewerFacing() * item.HeldRotation);
             SetHeld(item);
             return true;
         }
@@ -45,6 +49,16 @@ namespace CozyGame.Gameplay.Interaction
         {
             if (IsHolding)
                 Held.Release();
+        }
+
+        /// <summary>Rotation (autour de la verticale seulement) qui oriente l'avant de l'objet vers l'œil.</summary>
+        private Quaternion ViewerFacing()
+        {
+            if (!faceViewer)
+                return Quaternion.identity;
+
+            Vector3 offset = holdPoint.localPosition;
+            return Quaternion.Euler(0f, Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg, 0f);
         }
 
         void ICarryHolder.OnItemRemoved(Carryable item)

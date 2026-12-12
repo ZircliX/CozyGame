@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fcb57458abc1324d8c4f20005e651b0, type: 3}
+  m_Name: Reputation Table
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Progression.ReputationTable
+  <Levels>k__BackingField:
+  - <RequiredReputation>k__BackingField: 0
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 1ab8bd4f93c58c2499021f37eecd3845, type: 2}
+    - {fileID: 11400000, guid: 230172b234d94e81b7f30e0d0e2c89b2, type: 2}
+  - <RequiredReputation>k__BackingField: 30
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 739c3f4a487709748b09747f2f8a10f8, type: 2}
+    - {fileID: 11400000, guid: f4872834302f4fca9862f5bc6d0b4687, type: 2}
+    - {fileID: 11400000, guid: 917b3df44754434ca1760a790a0ec88a, type: 2}
+  - <RequiredReputation>k__BackingField: 80
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 7de3425a491f45019c5360865d95ef9c, type: 2}
+  - <RequiredReputation>k__BackingField: 140
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 74e7360186e951148a62f92daa9d2e43, type: 2}
+  - <RequiredReputation>k__BackingField: 210
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 18d90dfca1ff41498d12b6b243236b99, type: 2}
+  - <RequiredReputation>k__BackingField: 300
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: d56d39d18810249478fa40c44e8c197b, type: 2}
+    - {fileID: 11400000, guid: 78114afcbd944012a979f4ed2c75efee, type: 2}
+    - {fileID: 11400000, guid: 3965876abbd94be7909ed4c78c7d9281, type: 2}
+    - {fileID: 11400000, guid: f24636828c154ea5828f34c2a46191ba, type: 2}
+  - <RequiredReputation>k__BackingField: 400
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 4f4ddaa846c14051a8194ceabb76b578, type: 2}
+  - <RequiredReputation>k__BackingField: 500
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: 66dec0a922f1437ca8a2d56e3b07281e, type: 2}
+  - <RequiredReputation>k__BackingField: 600
+    <Unlocks>k__BackingField:
+    - {fileID: 11400000, guid: c5b54fc60a1c4d56bbe2648a4c4e6049, type: 2}

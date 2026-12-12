@@ -1,23 +1,32 @@
-using System;
+﻿using System;
 using System.Text;
 using CozyGame.Gameplay.Character;
+using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
+using CozyGame.Gameplay.Days;
 using CozyGame.Gameplay.Interaction;
+using CozyGame.Gameplay.Progression;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 namespace CozyGame.Gameplay.Debugging
 {
     /// <summary>
-    /// HUD de test de la cuisine : viseur, commandes, objet tenu, cible visée, état des machines et des récipients.
-    /// Outil de debug : à ne pas garder dans les scènes finales.
+    /// HUD de test de la cuisine : viseur, commandes, objet tenu, cible visée, état des machines et des récipients,
+    /// journée, réputation, commande du client et récap de fin de journée (Entrée = « OK »).
+    /// Outil de debug en attendant l'UI : à ne pas garder dans les scènes finales.
     /// </summary>
     public class CookingDebugHUD : MonoBehaviour
     {
         [SerializeField] private PlayerInteraction player;
 
         private readonly StringBuilder text = new();
+        private readonly StringBuilder recapText = new();
         private Machine[] machines = Array.Empty<Machine>();
         private Container[] containers = Array.Empty<Container>();
+        private DayCycle dayCycle;
+        private CustomerManager customers;
+        private ReputationManager reputation;
         private float nextScan;
         private GUIStyle panelStyle;
         private GUIStyle crosshairStyle;
@@ -27,13 +36,26 @@ namespace CozyGame.Gameplay.Debugging
             if (Time.unscaledTime >= nextScan)
             {
                 nextScan = Time.unscaledTime + 0.25f;
-                machines = FindObjectsByType<Machine>(FindObjectsSortMode.None);
-                containers = FindObjectsByType<Container>(FindObjectsSortMode.None);
+                machines = FindObjectsByType<Machine>();
+                containers = FindObjectsByType<Container>();
                 if (player == null)
-                    player = FindFirstObjectByType<PlayerInteraction>();
+                    player = FindAnyObjectByType<PlayerInteraction>();
+                if (dayCycle == null)
+                    dayCycle = FindAnyObjectByType<DayCycle>();
+                if (customers == null)
+                    customers = FindAnyObjectByType<CustomerManager>();
+                if (reputation == null)
+                    reputation = FindAnyObjectByType<ReputationManager>();
             }
 
+            // « OK » du récap en attendant l'UI (le curseur est verrouillé pendant le jeu).
+            Keyboard keyboard = Keyboard.current;
+            if (dayCycle != null && dayCycle.State == DayCycle.DayState.Recap && keyboard != null
+                && (keyboard.enterKey.wasPressedThisFrame || keyboard.numpadEnterKey.wasPressedThisFrame))
+                dayCycle.ConfirmRecap();
+
             BuildText();
+            BuildRecapText();
         }
 
         private void BuildText()
@@ -41,6 +63,7 @@ namespace CozyGame.Gameplay.Debugging
             text.Clear();
             text.AppendLine("Left click: interact   |   Right click: drop   |   Hold right click on a cup: remove toppings");
             text.AppendLine();
+            AppendDay();
 
             if (player != null && player.Hands != null)
             {
@@ -78,6 +101,78 @@ namespace CozyGame.Gameplay.Debugging
             }
         }
 
+        private void AppendDay()
+        {
+            if (dayCycle != null)
+            {
+                text.Append($"Day {dayCycle.Day} - {dayCycle.Clock} - ").AppendLine(dayCycle.State switch
+                {
+                    DayCycle.DayState.Closed => "closed (click the Open sign to start)",
+                    DayCycle.DayState.Open => "open",
+                    DayCycle.DayState.Closing => "midnight - serving the last customer",
+                    _ => "day over",
+                });
+            }
+
+            if (reputation != null)
+                text.AppendLine($"Reputation: {reputation.Reputation} (level {reputation.Level})");
+
+            Customer customer = customers != null ? customers.Current : null;
+            if (customer != null && customer.Order != null)
+            {
+                text.Append("Customer: ").AppendLine(customer.State switch
+                {
+                    Customer.CustomerState.Arriving => "arriving...",
+                    Customer.CustomerState.Waiting => "waiting (give a filled cup with left click)",
+                    _ => "leaving",
+                });
+
+                foreach (OrderedDrink drink in customer.Order.Drinks)
+                {
+                    text.Append("  - ").Append(drink.Recipe != null ? drink.Recipe.DisplayName : "?");
+                    if (drink.Toppings.Count > 0)
+                        text.Append(" + ").Append(Join(drink.Toppings));
+                    if (drink.IsServed)
+                        text.Append($"   [served: {drink.Result.Score:+0;-0;0}, {(drink.Result.IsSuccess ? "success" : "failed")}]");
+                    text.AppendLine();
+                }
+            }
+
+            text.AppendLine();
+        }
+
+        private void BuildRecapText()
+        {
+            recapText.Clear();
+            DayRecap recap = dayCycle != null && dayCycle.State == DayCycle.DayState.Recap ? dayCycle.LastRecap : null;
+            if (recap == null)
+                return;
+
+            recapText.AppendLine($"END OF DAY {recap.Day}");
+            recapText.AppendLine();
+            recapText.AppendLine($"Customers served: {recap.CustomersServed}");
+            recapText.AppendLine($"Drinks right: {recap.DrinksRight}   |   Drinks wrong: {recap.DrinksWrong}");
+            recapText.AppendLine($"Score: {recap.TotalScore}   |   Reputation: {recap.ReputationGained:+0;-0;0} (total {recap.Reputation}, level {recap.Level})");
+            recapText.AppendLine();
+            recapText.AppendLine("Ingredients used:");
+            if (recap.IngredientsUsed.Count == 0)
+                recapText.AppendLine("  none");
+            foreach (var pair in recap.IngredientsUsed)
+                recapText.AppendLine($"  {NameOf(pair.Key)} x{pair.Value}");
+
+            if (recap.NewUnlocks.Count > 0)
+            {
+                recapText.AppendLine();
+                recapText.Append("Unlocked: ");
+                for (int i = 0; i < recap.NewUnlocks.Count; i++)
+                    recapText.Append(i > 0 ? ", " : string.Empty).Append(recap.NewUnlocks[i].DisplayName);
+                recapText.AppendLine();
+            }
+
+            recapText.AppendLine();
+            recapText.Append("Press Enter to start the next day");
+        }
+
         private void OnGUI()
         {
             panelStyle ??= new GUIStyle(GUI.skin.label) { fontSize = 16, wordWrap = true };
@@ -94,6 +189,19 @@ namespace CozyGame.Gameplay.Debugging
             float height = panelStyle.CalcHeight(content, width);
             GUI.Box(new Rect(10f, 10f, width + 20f, height + 20f), GUIContent.none);
             GUI.Label(new Rect(20f, 20f, width, height), content, panelStyle);
+
+            if (recapText.Length == 0)
+                return;
+
+            var recapContent = new GUIContent(recapText.ToString());
+            float recapWidth = Mathf.Min(520f, Screen.width - 40f);
+            float recapHeight = panelStyle.CalcHeight(recapContent, recapWidth);
+            var recapRect = new Rect((Screen.width - recapWidth) / 2f, (Screen.height - recapHeight) / 2f, recapWidth, recapHeight);
+            var background = new Rect(recapRect.x - 15f, recapRect.y - 15f, recapRect.width + 30f, recapRect.height + 30f);
+            // Deux boîtes superposées : un fond plus opaque, lisible par-dessus la scène.
+            GUI.Box(background, GUIContent.none);
+            GUI.Box(background, GUIContent.none);
+            GUI.Label(recapRect, recapContent, panelStyle);
         }
 
         private static string Describe(Carryable item)

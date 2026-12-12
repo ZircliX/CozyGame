@@ -15,5 +15,5 @@ MonoBehaviour:
   <MachineName>k__BackingField: Chauffe Lait
   <MachineDescription>k__BackingField: 
   <WorkDuration>k__BackingField: 5
-  <AcceptedIngredients>k__BackingField:
-  - {fileID: 11400000, guid: 68881e338576f5046bef518cf900edbb, type: 2}
+  <BuiltInIngredient>k__BackingField: {fileID: 11400000, guid: 68881e338576f5046bef518cf900edbb, type: 2}
+  <AcceptedIngredients>k__BackingField: []

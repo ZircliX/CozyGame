@@ -14,6 +14,9 @@ namespace CozyGame.Gameplay.Interaction
         [Tooltip("Durée du retour à l'emplacement d'origine.")]
         [SerializeField, Min(0f)] private float returnDuration = 0.35f;
 
+        [Tooltip("Rotation ajoutée quand l'objet est en main, pour tourner sa face avant (l'étiquette d'une bouteille...) vers le joueur.")]
+        [SerializeField] private Vector3 heldRotation;
+
         private Collider[] colliders;
         private Transform homeParent;
         private Vector3 homePosition;
@@ -25,6 +28,8 @@ namespace CozyGame.Gameplay.Interaction
         public bool IsHeld => Holder is Hands;
         public ItemSlot Slot => Holder as ItemSlot;
         public bool IsReturning { get; private set; }
+        /// <summary>Orientation de l'objet en main, par rapport au point de prise (voir <see cref="heldRotation"/>).</summary>
+        public Quaternion HeldRotation => Quaternion.Euler(heldRotation);
 
         /// <summary>Appelé quand l'objet est lâché, juste avant qu'il reparte à sa place ou disparaisse.</summary>
         public event Action<Carryable> Released;
@@ -67,7 +72,10 @@ namespace CozyGame.Gameplay.Interaction
         }
 
         /// <summary>Appelé par <see cref="Hands"/> et <see cref="ItemSlot"/> : accroche l'objet à son nouveau détenteur.</summary>
-        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled)
+        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled) =>
+            AttachTo(holder, anchor, collidersEnabled, Quaternion.identity);
+
+        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled, Quaternion localRotation)
         {
             Detach();
             IsReturning = false;
@@ -76,7 +84,7 @@ namespace CozyGame.Gameplay.Interaction
             // Objet porté : sans collider, il ne bloque pas le rayon du joueur.
             SetColliders(collidersEnabled);
             transform.SetParent(anchor, true);
-            transform.SetLocalPositionAndRotation(Vector3.zero, Quaternion.identity);
+            transform.SetLocalPositionAndRotation(Vector3.zero, localRotation);
         }
 
         private async Awaitable ReturnHomeAsync()

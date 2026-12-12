@@ -71,6 +71,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Interaction.Carryable
   returnDuration: 0.35
+  heldRotation: {x: 0, y: -90, z: 0}
 --- !u!114 &5503812898216936273
 MonoBehaviour:
   m_ObjectHideFlags: 0

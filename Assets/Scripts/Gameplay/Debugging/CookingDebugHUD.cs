@@ -123,6 +123,7 @@ namespace CozyGame.Gameplay.Debugging
                 text.Append("Customer: ").AppendLine(customer.State switch
                 {
                     Customer.CustomerState.Arriving => "arriving...",
+                    Customer.CustomerState.Waiting when !customer.IsOrderTaken => "waiting (left click to talk)",
                     Customer.CustomerState.Waiting => "waiting (give a filled cup with left click)",
                     _ => "leaving",
                 });

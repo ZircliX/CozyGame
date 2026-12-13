@@ -31,6 +31,24 @@ namespace CozyGame.Tests.EditMode
             };
         }
 
+        [Test]
+        public void LevelProgress_HalfwayBetweenThresholds_IsHalf()
+        {
+            ReputationProgress progress = CreateStarted();
+            Assert.AreEqual(0f, progress.LevelProgress(levels), 0.001f);
+
+            progress.AddReputation(15);
+            Assert.AreEqual(0.5f, progress.LevelProgress(levels), 0.001f, "15 points sur les 30 du niveau 0 vers le niveau 1.");
+
+            progress.AddReputation(40);
+            progress.ApplyLevelUps(levels);
+            Assert.AreEqual(0.5f, progress.LevelProgress(levels), 0.001f, "55 : à mi-chemin entre 30 et 80.");
+
+            progress.AddReputation(100);
+            progress.ApplyLevelUps(levels);
+            Assert.AreEqual(1f, progress.LevelProgress(levels), 0.001f, "Dernier niveau : barre pleine.");
+        }
+
         private ReputationProgress CreateStarted()
         {
             var progress = new ReputationProgress();

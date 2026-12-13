@@ -57,6 +57,7 @@ namespace CozyGame.Tests.PlayMode
         public static IEnumerator ServeWholeOrder(Customer customer)
         {
             yield return WaitFor(() => customer.State == Customer.CustomerState.Waiting);
+            customer.TakeOrder();
             foreach (OrderedDrink drink in new List<OrderedDrink>(customer.Order.Drinks))
             {
                 Container cup = CreateCup(drink.Recipe.Ingredients);

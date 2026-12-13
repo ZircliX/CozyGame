@@ -98,11 +98,38 @@ namespace CozyGame.Tests.PlayMode
             Assert.IsFalse(gate.gameObject.activeSelf, "Verrouillé : l'objet doit être caché.");
 
             reputation.AddReputation(10);
-            Assert.IsFalse(gate.gameObject.activeSelf, "Le déblocage n'a lieu qu'avec ApplyLevelUps.");
-            reputation.ApplyLevelUps();
 
             Assert.IsTrue(gate.gameObject.activeSelf);
             CollectionAssert.AreEqual(new UnlockableData[] { cream }, unlockedEvents);
+        }
+
+        [Test]
+        public void AddReputation_ReachingThreshold_UnlocksImmediately()
+        {
+            ToppingData cream = TestWorld.Topping("Cream");
+            ReputationManager reputation = TestWorld.CreateReputation(TestWorld.CreateTable(
+                new ReputationLevel(0, TestWorld.Recipe("Mulled Wine")),
+                new ReputationLevel(10, cream),
+                new ReputationLevel(30, TestWorld.Recipe("Hot Cider"))));
+            var unlockedEvents = new List<UnlockableData>();
+            var levels = new List<int>();
+            reputation.Unlocked += unlockedEvents.Add;
+            reputation.LevelChanged += levels.Add;
+
+            reputation.AddReputation(9);
+            Assert.IsFalse(reputation.IsUnlocked(cream));
+            CollectionAssert.IsEmpty(levels);
+
+            reputation.AddReputation(1);
+
+            Assert.IsTrue(reputation.IsUnlocked(cream), "Le seuil atteint débloque tout de suite, sans attendre la fin de journée.");
+            CollectionAssert.AreEqual(new UnlockableData[] { cream }, unlockedEvents);
+            CollectionAssert.AreEqual(new[] { 1 }, levels);
+            Assert.AreEqual(1, reputation.Level);
+            Assert.AreEqual(0f, reputation.LevelProgress, 0.001f);
+
+            reputation.AddReputation(10);
+            Assert.AreEqual(0.5f, reputation.LevelProgress, 0.001f, "10 points sur les 20 qui séparent 10 de 30.");
         }
 
         [Test]

@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -33,6 +34,12 @@ namespace CozyGame.Gameplay.Character
         /// <summary>0 → 1 pendant le maintien du clic droit sur une cible valide (pour une jauge UI).</summary>
         public float HoldProgress => holdTarget != null && holdDuration > 0f ? holdTime / holdDuration : 0f;
 
+        /// <summary>
+        /// Le joueur agit en jeu (clic sur une cible, objet lâché, action longue), juste avant que l'action ait lieu :
+        /// ce qu'elle déclenche (la commande d'un client à qui l'on parle) s'affiche après.
+        /// </summary>
+        public event Action<PlayerInteraction> ActionStarted;
+
         private void Awake()
         {
             Hands = GetComponent<Hands>();
@@ -48,17 +55,39 @@ namespace CozyGame.Gameplay.Character
 
         public void OnInteract(InputAction.CallbackContext context)
         {
-            if (context.performed && TryGetTarget(out IInteractable target))
-                target.Interact(this);
+            if (context.performed)
+                TryInteract();
+        }
+
+        /// <summary>Interagit avec la cible visée. Rien ne se passe si le joueur est figé (composant désactivé).</summary>
+        public bool TryInteract()
+        {
+            // PlayerInput appelle ses événements même sur un composant désactivé.
+            if (!isActiveAndEnabled || !TryGetTarget(out IInteractable target))
+                return false;
+
+            ActionStarted?.Invoke(this);
+            target.Interact(this);
+            return true;
         }
 
         public void OnRelease(InputAction.CallbackContext context)
         {
+            if (!isActiveAndEnabled)
+            {
+                isReleasePressed = false;
+                return;
+            }
+
             if (context.performed)
             {
                 isReleasePressed = true;
                 holdDone = false;
-                Hands.Release();
+                if (Hands.IsHolding)
+                {
+                    ActionStarted?.Invoke(this);
+                    Hands.Release();
+                }
             }
             else if (context.canceled)
             {
@@ -94,6 +123,16 @@ namespace CozyGame.Gameplay.Character
             return false;
         }
 
+        /// <summary>
+        /// Le composant <typeparamref name="T"/> de l'objet visé (ou de l'un de ses parents), qu'on puisse interagir avec lui ou non.
+        /// Ex : la tasse visée, pour afficher son contenu.
+        /// </summary>
+        public bool TryGetAimed<T>(out T component) where T : Component
+        {
+            component = Raycast(out RaycastHit hit) ? hit.collider.GetComponentInParent<T>() : null;
+            return component != null;
+        }
+
         private void UpdateHold()
         {
             IHoldInteractable target = null;
@@ -121,6 +160,7 @@ namespace CozyGame.Gameplay.Character
             IHoldInteractable completed = holdTarget;
             holdDone = true;
             ResetHold();
+            ActionStarted?.Invoke(this);
             completed.HoldInteract(this);
         }
 

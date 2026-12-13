@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.Collections.Generic;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -80,6 +81,26 @@ namespace CozyGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator DayRecap_ListsUnlocksOfTheDay()
+        {
+            CreateLoop(0.5f, firstCustomerDelay: 100f);
+            var recaps = new List<DayRecap>();
+            day.DayEnded += recaps.Add;
+
+            day.OpenStand();
+            reputation.AddReputation(10);
+            Assert.IsTrue(reputation.IsUnlocked(cream), "Débloqué pendant le service.");
+
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Recap, 5f);
+            CollectionAssert.AreEqual(new UnlockableData[] { cream }, recaps[0].NewUnlocks);
+
+            day.ConfirmRecap();
+            day.OpenStand();
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Recap, 5f);
+            CollectionAssert.IsEmpty(recaps[1].NewUnlocks, "Le deuxième jour n'a rien débloqué.");
+        }
+
+        [UnityTest]
         public IEnumerator FullDay_OpenServeMidnightRecapConfirm()
         {
             CreateLoop(2f);
@@ -140,6 +161,25 @@ namespace CozyGame.Tests.PlayMode
             yield return TestWorld.ServeWholeOrder(present);
             yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Recap);
             Assert.AreEqual(1, day.LastRecap.CustomersServed);
+        }
+
+        [UnityTest]
+        public IEnumerator Closing_LastOrderComplete_EndsTheDayWhileTheCustomerWalksAway()
+        {
+            CreateLoop(1f);
+            Transform farExit = new GameObject("Far Exit").transform;
+            farExit.position = new Vector3(0f, 0f, 40f);
+            TestWorld.SetField(customers, "exitPoint", farExit);
+            day.OpenStand();
+            yield return TestWorld.WaitFor(() => customers.Current != null && customers.Current.State == Customer.CustomerState.Waiting);
+            Customer present = customers.Current;
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Closing, 3f);
+
+            yield return TestWorld.ServeWholeOrder(present);
+
+            Assert.AreEqual(DayCycle.DayState.Recap, day.State, "Récap dès la dernière boisson servie, sans attendre que le client ait disparu.");
+            Assert.AreEqual(1, day.LastRecap.CustomersServed);
+            Assert.AreEqual(Customer.CustomerState.Leaving, present.State);
         }
 
         [UnityTest]

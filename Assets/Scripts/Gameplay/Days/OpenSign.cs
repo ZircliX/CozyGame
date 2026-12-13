@@ -10,7 +10,7 @@ namespace CozyGame.Gameplay.Days
     /// Il pivote pour montrer sa face « ouvert » pendant le service, et revient côté « fermé » à la fin de la journée.
     /// La journée se termine toute seule : le panneau ne sert pas à fermer.
     /// </summary>
-    public class OpenSign : MonoBehaviour, IInteractable
+    public class OpenSign : MonoBehaviour, IInteractable, IInteractionPrompt
     {
         [Tooltip("Vide : la première DayCycle de la scène.")]
         [SerializeField] private DayCycle dayCycle;
@@ -47,6 +47,8 @@ namespace CozyGame.Gameplay.Days
         }
 
         public bool CanInteract(PlayerInteraction interactor) => dayCycle != null && dayCycle.CanOpen;
+
+        public string GetPrompt(PlayerInteraction interactor) => "Open the stand";
 
         public void Interact(PlayerInteraction interactor)
         {

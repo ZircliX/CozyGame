@@ -53,5 +53,19 @@ namespace CozyGame.Gameplay.Progression
 
             return newlyUnlocked;
         }
+
+        /// <summary>
+        /// Avancement de 0 à 1 entre le seuil du niveau atteint et celui du suivant (barre de réputation).
+        /// 1 au dernier niveau.
+        /// </summary>
+        public float LevelProgress(IReadOnlyList<ReputationLevel> levels)
+        {
+            if (levels == null || level + 1 >= levels.Count || levels[level + 1] == null)
+                return 1f;
+
+            int from = level >= 0 && levels[level] != null ? levels[level].RequiredReputation : 0;
+            int to = levels[level + 1].RequiredReputation;
+            return to > from ? Mathf.Clamp01((float)(reputation - from) / (to - from)) : 1f;
+        }
     }
 }

@@ -12,11 +12,12 @@ namespace CozyGame.Gameplay.Days
     /// <list type="number">
     /// <item><b>Closed</b> : 18h, horloge arrêtée ; le joueur ouvre le stand avec le panneau (<see cref="OpenSign"/>).</item>
     /// <item><b>Open</b> : l'horloge avance jusqu'à minuit en <see cref="dayDuration"/> secondes, les clients arrivent.</item>
-    /// <item><b>Closing</b> : minuit passé, plus de nouveau client ; celui qui est présent attend d'être servi.</item>
-    /// <item><b>Recap</b> : déblocages appliqués, récapitulatif publié (<see cref="DayEnded"/>) ;
+    /// <item><b>Closing</b> : minuit passé, plus de nouveau client ; celui qui est présent attend d'être servi,
+    /// et la journée se termine dès sa dernière boisson.</item>
+    /// <item><b>Recap</b> : récapitulatif publié (<see cref="DayEnded"/>), avec les déblocages de la journée ;
     /// <see cref="ConfirmRecap"/> (« OK ») lance la journée suivante, stand fermé.</item>
     /// </list>
-    /// Chaque boisson servie s'ajoute aux statistiques et à la réputation.
+    /// Chaque boisson servie s'ajoute aux statistiques et à la réputation (qui débloque aussitôt ses niveaux).
     /// </summary>
     public class DayCycle : MonoBehaviour
     {
@@ -82,8 +83,11 @@ namespace CozyGame.Gameplay.Days
             if (customers != null)
             {
                 customers.DrinkServed += OnDrinkServed;
-                customers.CustomerLeft += OnCustomerLeft;
+                customers.OrderCompleted += OnOrderCompleted;
             }
+
+            if (reputation != null)
+                reputation.Unlocked += OnUnlocked;
 
             CookingEvents.IngredientUsed += OnIngredientUsed;
             reputationAtDayStart = CurrentReputation;
@@ -96,8 +100,11 @@ namespace CozyGame.Gameplay.Days
             if (customers != null)
             {
                 customers.DrinkServed -= OnDrinkServed;
-                customers.CustomerLeft -= OnCustomerLeft;
+                customers.OrderCompleted -= OnOrderCompleted;
             }
+
+            if (reputation != null)
+                reputation.Unlocked -= OnUnlocked;
 
             CookingEvents.IngredientUsed -= OnIngredientUsed;
         }
@@ -152,14 +159,16 @@ namespace CozyGame.Gameplay.Days
                 reputation.AddReputation(result.Score);
         }
 
-        private void OnCustomerLeft(Customer customer)
+        // Pas besoin d'attendre qu'il ait disparu : le client s'en va pendant le récap.
+        private void OnOrderCompleted(Customer customer)
         {
-            if (customer.Order is { IsComplete: true })
-                Stats.RecordCustomerServed();
+            Stats.RecordCustomerServed();
 
             if (State == DayState.Closing)
                 EndDay();
         }
+
+        private void OnUnlocked(UnlockableData item) => Stats.RecordUnlock(item);
 
         private void OnIngredientUsed(IngredientData ingredient)
         {
@@ -169,9 +178,8 @@ namespace CozyGame.Gameplay.Days
 
         private void EndDay()
         {
-            IReadOnlyList<UnlockableData> newUnlocks = reputation != null ? reputation.ApplyLevelUps() : Array.Empty<UnlockableData>();
             int level = reputation != null ? reputation.Level : 0;
-            LastRecap = new DayRecap(Day, Stats, CurrentReputation - reputationAtDayStart, CurrentReputation, level, newUnlocks);
+            LastRecap = new DayRecap(Day, Stats, CurrentReputation - reputationAtDayStart, CurrentReputation, level, Stats.Unlocks);
 
             SetState(DayState.Recap);
             DayEnded?.Invoke(LastRecap);

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using CozyGame.Gameplay.Character;
 using UnityEngine;
@@ -10,7 +10,7 @@ namespace CozyGame.Gameplay.Interaction
     /// Un objet par point d'ancrage ; il est posé sur le point libre le plus proche de l'endroit visé.
     /// Ajoutez un collider (un trigger plat suffit) sur ce même GameObject pour que le joueur puisse le viser.
     /// </summary>
-    public class ItemSlot : MonoBehaviour, IInteractable, ICarryHolder
+    public class ItemSlot : MonoBehaviour, IInteractable, ICarryHolder, IInteractionPrompt
     {
         [Tooltip("Un point par objet posé. Vide : un seul objet, posé sur le transform du slot.")]
         [SerializeField] private Transform[] anchors;
@@ -64,6 +64,8 @@ namespace CozyGame.Gameplay.Interaction
         // Mains pleines : on pose. Mains vides : on reprend l'objet le plus proche (si le joueur vise le slot plutôt que l'objet).
         public bool CanInteract(PlayerInteraction interactor) =>
             interactor.Hands.IsHolding ? CanAccept(interactor.Hands.Held) : !IsEmpty;
+
+        public string GetPrompt(PlayerInteraction interactor) => interactor.Hands.IsHolding ? "Put down" : "Take";
 
         public void Interact(PlayerInteraction interactor)
         {

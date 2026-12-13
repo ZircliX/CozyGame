@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using CozyGame.Gameplay.Character;
 using UnityEngine;
 
@@ -9,13 +9,17 @@ namespace CozyGame.Gameplay.Interaction
     /// lâché (clic droit) ou utilisé, il retourne seul à son emplacement d'origine,
     /// ou disparaît s'il a été créé par une <see cref="ItemSource"/>.
     /// </summary>
-    public class Carryable : MonoBehaviour, IInteractable
+    public class Carryable : MonoBehaviour, IInteractable, IInteractionPrompt
     {
         [Tooltip("Durée du retour à l'emplacement d'origine.")]
         [SerializeField, Min(0f)] private float returnDuration = 0.35f;
 
-        [Tooltip("Rotation ajoutée quand l'objet est en main, pour tourner sa face avant (l'étiquette d'une bouteille...) vers le joueur.")]
+        [Tooltip("Rotation ajoutée quand l'objet est en main, pour tourner sa face avant (l'étiquette d'une bouteille...) vers le joueur, " +
+                 "ou incliner une tasse pour qu'on voie ce qu'elle contient.")]
         [SerializeField] private Vector3 heldRotation;
+
+        [Tooltip("Décalage par rapport au point de prise quand l'objet est en main (repère du point de prise).")]
+        [SerializeField] private Vector3 heldPosition;
 
         private Collider[] colliders;
         private Transform homeParent;
@@ -30,6 +34,8 @@ namespace CozyGame.Gameplay.Interaction
         public bool IsReturning { get; private set; }
         /// <summary>Orientation de l'objet en main, par rapport au point de prise (voir <see cref="heldRotation"/>).</summary>
         public Quaternion HeldRotation => Quaternion.Euler(heldRotation);
+        /// <summary>Position de l'objet en main, par rapport au point de prise (voir <see cref="heldPosition"/>).</summary>
+        public Vector3 HeldPosition => heldPosition;
 
         /// <summary>Appelé quand l'objet est lâché, juste avant qu'il reparte à sa place ou disparaisse.</summary>
         public event Action<Carryable> Released;
@@ -50,6 +56,8 @@ namespace CozyGame.Gameplay.Interaction
         public bool CanInteract(PlayerInteraction interactor) => !IsHeld && !IsReturning && !interactor.Hands.IsHolding;
 
         public void Interact(PlayerInteraction interactor) => interactor.Hands.PickUp(this);
+
+        public string GetPrompt(PlayerInteraction interactor) => "Take";
 
         /// <summary>Crée un exemplaire qui disparaîtra (au lieu de retourner à sa place) quand il sera lâché ou utilisé.</summary>
         public static Carryable Spawn(Carryable prefab, Vector3 position, Quaternion rotation)
@@ -75,7 +83,10 @@ namespace CozyGame.Gameplay.Interaction
         internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled) =>
             AttachTo(holder, anchor, collidersEnabled, Quaternion.identity);
 
-        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled, Quaternion localRotation)
+        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled, Quaternion localRotation) =>
+            AttachTo(holder, anchor, collidersEnabled, Vector3.zero, localRotation);
+
+        internal void AttachTo(ICarryHolder holder, Transform anchor, bool collidersEnabled, Vector3 localPosition, Quaternion localRotation)
         {
             Detach();
             IsReturning = false;
@@ -84,7 +95,7 @@ namespace CozyGame.Gameplay.Interaction
             // Objet porté : sans collider, il ne bloque pas le rayon du joueur.
             SetColliders(collidersEnabled);
             transform.SetParent(anchor, true);
-            transform.SetLocalPositionAndRotation(Vector3.zero, localRotation);
+            transform.SetLocalPositionAndRotation(localPosition, localRotation);
         }
 
         private async Awaitable ReturnHomeAsync()

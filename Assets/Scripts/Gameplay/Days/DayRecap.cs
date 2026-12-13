@@ -18,7 +18,7 @@ namespace CozyGame.Gameplay.Days
         public int Reputation { get; }
         public int Level { get; }
         public IReadOnlyDictionary<IngredientData, int> IngredientsUsed { get; }
-        /// <summary>Toppings, recettes et machines débloqués à la fin de cette journée.</summary>
+        /// <summary>Toppings, recettes et machines débloqués pendant cette journée.</summary>
         public IReadOnlyList<UnlockableData> NewUnlocks { get; }
 
         public DayRecap(int day, DayStats stats, int reputationGained, int reputation, int level, IReadOnlyList<UnlockableData> newUnlocks)

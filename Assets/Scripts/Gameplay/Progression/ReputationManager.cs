@@ -7,8 +7,7 @@ namespace CozyGame.Gameplay.Progression
     /// <summary>
     /// Tient la progression de la partie (<see cref="ReputationProgress"/>) selon la <see cref="ReputationTable"/>.
     /// Le contenu de départ (niveau 0) est débloqué dès le premier accès, sans événement.
-    /// Les points s'ajoutent tout de suite ; les niveaux suivants ne sont appliqués que par <see cref="ApplyLevelUps"/>
-    /// (en fin de journée), pour que rien n'apparaisse en plein service.
+    /// Chaque seuil atteint débloque aussitôt son niveau (<see cref="Unlocked"/>, <see cref="LevelChanged"/>).
     /// </summary>
     public class ReputationManager : MonoBehaviour
     {
@@ -22,6 +21,8 @@ namespace CozyGame.Gameplay.Progression
         public ReputationTable Table => table;
         public int Reputation => Progress.Reputation;
         public int Level => Progress.Level;
+        /// <summary>Avancement vers le niveau suivant, de 0 à 1 (1 au dernier niveau).</summary>
+        public float LevelProgress => Progress.LevelProgress(table != null ? table.Levels : null);
 
         public ReputationProgress Progress
         {
@@ -35,8 +36,11 @@ namespace CozyGame.Gameplay.Progression
         /// <summary>Appelé avec la nouvelle réputation totale.</summary>
         public event Action<int> ReputationChanged;
 
-        /// <summary>Appelé pour chaque élément débloqué par <see cref="ApplyLevelUps"/>.</summary>
+        /// <summary>Appelé pour chaque élément débloqué.</summary>
         public event Action<UnlockableData> Unlocked;
+
+        /// <summary>Appelé avec le nouveau niveau quand un seuil est franchi.</summary>
+        public event Action<int> LevelChanged;
 
         private void Awake() => EnsureInitialized();
 
@@ -55,21 +59,32 @@ namespace CozyGame.Gameplay.Progression
             return result;
         }
 
-        /// <summary>Ajoute le score d'une boisson (négatif si ratée). La réputation ne descend pas sous 0.</summary>
+        /// <summary>
+        /// Ajoute le score d'une boisson (négatif si ratée) et débloque aussitôt les niveaux atteints.
+        /// La réputation ne descend pas sous 0, et un déblocage n'est jamais perdu.
+        /// </summary>
         public void AddReputation(int amount)
         {
             int before = Progress.Reputation;
             progress.AddReputation(amount);
-            if (progress.Reputation != before)
-                ReputationChanged?.Invoke(progress.Reputation);
+            if (progress.Reputation == before)
+                return;
+
+            // Déblocages d'abord : la barre lue dans ReputationChanged est déjà celle du nouveau niveau.
+            ApplyLevelUps();
+            ReputationChanged?.Invoke(progress.Reputation);
         }
 
-        /// <summary>Débloque les niveaux atteints. Renvoie les nouveaux éléments (pour le récap).</summary>
+        /// <summary>Débloque les niveaux atteints. Renvoie les nouveaux éléments.</summary>
         public IReadOnlyList<UnlockableData> ApplyLevelUps()
         {
-            List<UnlockableData> newlyUnlocked = Progress.ApplyLevelUps(table != null ? table.Levels : null);
+            int levelBefore = Progress.Level;
+            List<UnlockableData> newlyUnlocked = progress.ApplyLevelUps(table != null ? table.Levels : null);
             foreach (UnlockableData item in newlyUnlocked)
                 Unlocked?.Invoke(item);
+
+            if (progress.Level != levelBefore)
+                LevelChanged?.Invoke(progress.Level);
 
             return newlyUnlocked;
         }

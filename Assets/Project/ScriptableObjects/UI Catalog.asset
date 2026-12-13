@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfa37d8d3cdc41d192874acdc2ba5c8c, type: 3}
+  m_Name: UI Catalog
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.UI.UiCatalog
+  <Recipes>k__BackingField:
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: 230172b234d94e81b7f30e0d0e2c89b2, type: 2}
+    <DisplayName>k__BackingField: Mulled Wine
+    <OrderItem>k__BackingField: {fileID: 3831688736664306650, guid: 22a30940ce7203a45be03756f07f3397, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 1464046693025118903, guid: 29cc024883f7876488175f691c4f10b7, type: 3}
+    <BookItem>k__BackingField: {fileID: 756560529776147758, guid: 137e8916fd599c042afe3a7b05a5ff63, type: 3}
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: 7de3425a491f45019c5360865d95ef9c, type: 2}
+    <DisplayName>k__BackingField: Mulled Cider
+    <OrderItem>k__BackingField: {fileID: 3298046173064225823, guid: d1b747fd971e9be48a664946399e46aa, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 3893713990607308637, guid: 7122396ae86216441b8762927093bf4a, type: 3}
+    <BookItem>k__BackingField: {fileID: 7398386435131014182, guid: feccaa2c9f4b4444b9db2f63d85c6c5e, type: 3}
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: 18d90dfca1ff41498d12b6b243236b99, type: 2}
+    <DisplayName>k__BackingField: Hot Apple Juice
+    <OrderItem>k__BackingField: {fileID: 1107088141454483405, guid: 0c385d1a0e185464ea03fa8fc2ede73c, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 9008534233730571388, guid: 040a431a5ba298a42a992df07adae34a, type: 3}
+    <BookItem>k__BackingField: {fileID: 1007760650323502521, guid: 3c492186269858147a12ee7c166ae585, type: 3}
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: 78114afcbd944012a979f4ed2c75efee, type: 2}
+    <DisplayName>k__BackingField: Hot Chocolate
+    <OrderItem>k__BackingField: {fileID: 7136770155111314707, guid: 7bc6964ac2788134d8d629282b759013, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 9103156569124894276, guid: 8a48c7552bdbea84f899199fef25dacc, type: 3}
+    <BookItem>k__BackingField: {fileID: 8373679667758059223, guid: 924acb95aef7eba46aaf699a9fa6d1c9, type: 3}
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: 3965876abbd94be7909ed4c78c7d9281, type: 2}
+    <DisplayName>k__BackingField: Hot White Chocolate
+    <OrderItem>k__BackingField: {fileID: 8417184754729443166, guid: 4e8499d306db65a4a91647001898fe3a, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 5763884917816046041, guid: 30dec3d5dc2cbe4498dce5337b26f09c, type: 3}
+    <BookItem>k__BackingField: {fileID: 6064657504296592395, guid: ce12ff0dc5d92f446b9bbf6f7975ad78, type: 3}
+  - <Recipe>k__BackingField: {fileID: 11400000, guid: f24636828c154ea5828f34c2a46191ba, type: 2}
+    <DisplayName>k__BackingField: Eggnog
+    <OrderItem>k__BackingField: {fileID: 2718665935022674455, guid: 35a3580e2c5879844ad5c60afe0c3ecd, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 2845752738879163574, guid: 043c78fa5d69dd244bb579fb1198d51c, type: 3}
+    <BookItem>k__BackingField: {fileID: 8271695747459476208, guid: 817be53b06ff5864780db29272b091a1, type: 3}
+  <Toppings>k__BackingField:
+  - <Topping>k__BackingField: {fileID: 11400000, guid: 739c3f4a487709748b09747f2f8a10f8, type: 2}
+    <DisplayName>k__BackingField: Whipped Cream
+    <OrderItem>k__BackingField: {fileID: 3552918596984057743, guid: 138b5bbac564c4744bcae0a3d6f67de7, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: 74e7360186e951148a62f92daa9d2e43, type: 2}
+    <DisplayName>k__BackingField: Marshmallow
+    <OrderItem>k__BackingField: {fileID: 5319164220706072151, guid: 741721e027a331b40a8465fe2baf449f, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: f4872834302f4fca9862f5bc6d0b4687, type: 2}
+    <DisplayName>k__BackingField: Cinnamon
+    <OrderItem>k__BackingField: {fileID: 6894500647467187415, guid: 4ac20044ac9630647a28857945a8de5d, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: 4f4ddaa846c14051a8194ceabb76b578, type: 2}
+    <DisplayName>k__BackingField: Chocolate Chips
+    <OrderItem>k__BackingField: {fileID: 1031485824792991410, guid: 000ff7a2acef5d847a472e750d4cec01, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: 917b3df44754434ca1760a790a0ec88a, type: 2}
+    <DisplayName>k__BackingField: Orange Slices
+    <OrderItem>k__BackingField: {fileID: 3081729869969514508, guid: b5d586a8287c963468fc6b4cd240c0ad, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: 66dec0a922f1437ca8a2d56e3b07281e, type: 2}
+    <DisplayName>k__BackingField: Candy Cane
+    <OrderItem>k__BackingField: {fileID: 8436699818710698332, guid: 72a54a8e4cb9a8147a0f1bb2ecf854f7, type: 3}
+  - <Topping>k__BackingField: {fileID: 11400000, guid: c5b54fc60a1c4d56bbe2648a4c4e6049, type: 2}
+    <DisplayName>k__BackingField: Star Candy
+    <OrderItem>k__BackingField: {fileID: 650489547804125445, guid: 6fdea34925c023444aa6c0e8ec9c648e, type: 3}
+  <Ingredients>k__BackingField:
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 4b7ddf805bd329b4691fadc15349969a, type: 2}
+    <DisplayName>k__BackingField: Wine
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 5dbf3777057946d796af6d57c90ca9ff, type: 2}
+    <DisplayName>k__BackingField: Cider
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 2f10945402c34c85997e046e7ebf62e2, type: 2}
+    <DisplayName>k__BackingField: Apple juice
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 68881e338576f5046bef518cf900edbb, type: 2}
+    <DisplayName>k__BackingField: Milk
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 1f36da8f234b4f35a48256ffdc28a898, type: 2}
+    <DisplayName>k__BackingField: Chocolate powder
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: 4f89f10ad93f4e958431e599e3ea3f52, type: 2}
+    <DisplayName>k__BackingField: White chocolate powder
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: a56cc9321ef04c4881ab079053e3f0c7, type: 2}
+    <DisplayName>k__BackingField: Egg
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: f8c1463d613347b5b9288a252200fd72, type: 2}
+    <DisplayName>k__BackingField: Christmas spices
+  - <Ingredient>k__BackingField: {fileID: 11400000, guid: b3a44682a6584a99b87569138d224542, type: 2}
+    <DisplayName>k__BackingField: Sugar
+  <BookSections>k__BackingField:
+  - <Machine>k__BackingField: {fileID: 11400000, guid: 1ab8bd4f93c58c2499021f37eecd3845, type: 2}
+    <Title>k__BackingField: Pot
+    <Recipes>k__BackingField:
+    - {fileID: 11400000, guid: 230172b234d94e81b7f30e0d0e2c89b2, type: 2}
+    - {fileID: 11400000, guid: 7de3425a491f45019c5360865d95ef9c, type: 2}
+    - {fileID: 11400000, guid: 18d90dfca1ff41498d12b6b243236b99, type: 2}
+    <LockedItem>k__BackingField: {fileID: 8205400112587039624, guid: 573ce05365b1fe04da08ea8319de2226, type: 3}
+  - <Machine>k__BackingField: {fileID: 11400000, guid: d56d39d18810249478fa40c44e8c197b, type: 2}
+    <Title>k__BackingField: Milk Warmer
+    <Recipes>k__BackingField:
+    - {fileID: 11400000, guid: 78114afcbd944012a979f4ed2c75efee, type: 2}
+    - {fileID: 11400000, guid: f24636828c154ea5828f34c2a46191ba, type: 2}
+    - {fileID: 11400000, guid: 3965876abbd94be7909ed4c78c7d9281, type: 2}
+    <LockedItem>k__BackingField: {fileID: 8846439924834567813, guid: 735477c3ede650344bff3d280a46d0dd, type: 3}

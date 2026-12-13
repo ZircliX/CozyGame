@@ -17,7 +17,7 @@ namespace CozyGame.Gameplay.Cooking
     /// </list>
     /// </summary>
     [RequireComponent(typeof(Carryable))]
-    public class Container : MonoBehaviour, IInteractable, IHoldInteractable
+    public class Container : MonoBehaviour, IInteractable, IHoldInteractable, IInteractionPrompt
     {
         [SerializeField, Min(1)] private int maxIngredients = 4;
         [SerializeField, Min(0)] private int maxToppings = 3;
@@ -42,6 +42,8 @@ namespace CozyGame.Gameplay.Cooking
         // La tasse n'est visable que posée : une tasse tenue n'a plus de collider actif.
         public bool CanInteract(PlayerInteraction interactor) =>
             interactor.Hands.TryGetHeld(out Ingredient ingredient) && CanReceive(ingredient.Data);
+
+        public string GetPrompt(PlayerInteraction interactor) => "Add";
 
         public void Interact(PlayerInteraction interactor)
         {

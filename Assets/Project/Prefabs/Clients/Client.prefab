@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed8f9e1ed7a4fdcaa2edced49b5d6dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Clients.Customer
-  moveSpeed: 2
+  moveSpeed: 3.5
 --- !u!136 &7065795881426827229
 CapsuleCollider:
   m_ObjectHideFlags: 0

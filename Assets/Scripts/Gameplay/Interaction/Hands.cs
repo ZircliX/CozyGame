@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 
 namespace CozyGame.Gameplay.Interaction
@@ -34,7 +34,7 @@ namespace CozyGame.Gameplay.Interaction
             if (IsHolding || item == null || item.IsHeld)
                 return false;
 
-            item.AttachTo(this, holdPoint, collidersEnabled: false, ViewerFacing() * item.HeldRotation);
+            item.AttachTo(this, holdPoint, collidersEnabled: false, item.HeldPosition, ViewerFacing() * item.HeldRotation);
             SetHeld(item);
             return true;
         }

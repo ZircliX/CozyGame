@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
+using CozyGame.Gameplay.Progression;
 
 namespace CozyGame.Gameplay.Days
 {
@@ -8,6 +9,7 @@ namespace CozyGame.Gameplay.Days
     public class DayStats
     {
         private readonly Dictionary<IngredientData, int> ingredientsUsed = new();
+        private readonly List<UnlockableData> unlocks = new();
 
         public int CustomersServed { get; private set; }
         /// <summary>Boissons réussies (score > 0).</summary>
@@ -17,6 +19,8 @@ namespace CozyGame.Gameplay.Days
         public int TotalScore { get; private set; }
         /// <summary>Nombre d'utilisations de chaque ingrédient (versé dans une machine ou ajouté dans une tasse).</summary>
         public IReadOnlyDictionary<IngredientData, int> IngredientsUsed => ingredientsUsed;
+        /// <summary>Toppings, recettes et machines débloqués pendant la journée, dans l'ordre.</summary>
+        public IReadOnlyList<UnlockableData> Unlocks => unlocks;
 
         public void RecordDrink(DrinkResult result)
         {
@@ -32,6 +36,12 @@ namespace CozyGame.Gameplay.Days
         }
 
         public void RecordCustomerServed() => CustomersServed++;
+
+        public void RecordUnlock(UnlockableData item)
+        {
+            if (item != null && !unlocks.Contains(item))
+                unlocks.Add(item);
+        }
 
         public void RecordIngredient(IngredientData ingredient)
         {

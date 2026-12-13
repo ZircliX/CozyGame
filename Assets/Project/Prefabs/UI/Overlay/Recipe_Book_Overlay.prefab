@@ -32,6 +32,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1032343138725181383}
+  - {fileID: 908055405859006397}
   - {fileID: 4015382194743657515}
   - {fileID: 8699479869950981036}
   - {fileID: 6568060144407759624}
@@ -40,7 +41,6 @@ RectTransform:
   - {fileID: 242250062525418895}
   - {fileID: 7446818485407654910}
   - {fileID: 560573099809968890}
-  - {fileID: 908055405859006397}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -148,7 +148,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -2.7999878, y: -6.200012}
+  m_AnchoredPosition: {x: -45.7, y: -85}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &6138284895517472094
@@ -957,13 +957,65 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 759481143827658845, guid: 1e335aade5b0606479034bf7e6811c01, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5404577989802137884}
   m_SourcePrefab: {fileID: 100100000, guid: 1e335aade5b0606479034bf7e6811c01, type: 3}
 --- !u!224 &4015382194743657515 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8070953031623386832, guid: 1e335aade5b0606479034bf7e6811c01, type: 3}
   m_PrefabInstance: {fileID: 5167961737287820027}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &5562633568408935078 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 759481143827658845, guid: 1e335aade5b0606479034bf7e6811c01, type: 3}
+  m_PrefabInstance: {fileID: 5167961737287820027}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5404577989802137884
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5562633568408935078}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 0}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1001 &5319228002580478219
 PrefabInstance:
   m_ObjectHideFlags: 0

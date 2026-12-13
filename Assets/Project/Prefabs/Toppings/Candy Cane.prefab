@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Interaction.Carryable
   returnDuration: 0.35
+  heldRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &2264849145124597848
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,15 +93,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 4247954320120754328, guid: f9245b4ee5b8bfc4a99142ef95ce3ec5, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4
+      value: 2.4394999
       objectReference: {fileID: 0}
     - target: {fileID: 4247954320120754328, guid: f9245b4ee5b8bfc4a99142ef95ce3ec5, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4
+      value: 2.4394999
       objectReference: {fileID: 0}
     - target: {fileID: 4247954320120754328, guid: f9245b4ee5b8bfc4a99142ef95ce3ec5, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4
+      value: 2.4394999
       objectReference: {fileID: 0}
     - target: {fileID: 4247954320120754328, guid: f9245b4ee5b8bfc4a99142ef95ce3ec5, type: 3}
       propertyPath: m_LocalPosition.x

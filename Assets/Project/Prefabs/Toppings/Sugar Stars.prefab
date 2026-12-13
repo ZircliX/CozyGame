@@ -69,6 +69,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Interaction.Carryable
   returnDuration: 0.35
+  heldRotation: {x: 0, y: 0, z: 0}
 --- !u!114 &6279457656258382296
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -92,15 +93,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.4
+      value: 2.9999998
       objectReference: {fileID: 0}
     - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.4
+      value: 2.9999998
       objectReference: {fileID: 0}
     - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.4
+      value: 2.9999998
       objectReference: {fileID: 0}
     - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_LocalPosition.x
@@ -141,6 +142,10 @@ PrefabInstance:
     - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 475515237518402247, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5904498252261792621, guid: 3a8eafab681a09a4893808895d18bbe4, type: 3}
       propertyPath: m_Name

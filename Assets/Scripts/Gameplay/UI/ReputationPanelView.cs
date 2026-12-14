@@ -1,4 +1,5 @@
-﻿using CozyGame.Gameplay.Progression;
+﻿using CozyGame.Gameplay.Audio;
+using CozyGame.Gameplay.Progression;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
@@ -22,6 +23,7 @@ namespace CozyGame.Gameplay.UI
         [SerializeField, Min(0f)] private float fillDuration = 0.6f;
 
         private int shownLevel;
+        private int shownReputation;
 
         private void Start()
         {
@@ -33,6 +35,7 @@ namespace CozyGame.Gameplay.UI
             {
                 Show(reputation, levelText, progressFill);
                 shownLevel = reputation.Level;
+                shownReputation = reputation.Reputation;
             }
         }
 
@@ -42,8 +45,13 @@ namespace CozyGame.Gameplay.UI
                 reputation.ReputationChanged -= OnReputationChanged;
         }
 
-        private void OnReputationChanged(int _)
+        private void OnReputationChanged(int value)
         {
+            // Juste après le jingle du résultat de la commande.
+            GameSounds sounds = GameAudio.Sounds;
+            GameAudio.Play(value >= shownReputation ? sounds.ReputationGain : sounds.ReputationLoss, sounds.ReputationDelay);
+            shownReputation = value;
+
             Animate(progressFill, levelText, shownLevel, reputation.Level, reputation.LevelProgress, fillDuration);
             shownLevel = reputation.Level;
         }

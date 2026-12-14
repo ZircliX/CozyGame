@@ -1,4 +1,5 @@
-﻿using CozyGame.Gameplay.Progression;
+﻿using Ami.BroAudio;
+using CozyGame.Gameplay.Progression;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -19,6 +20,9 @@ namespace CozyGame.Gameplay.Cooking
         [field: Tooltip("Ce qu'on peut verser dans la machine (ignoré si elle a un ingrédient intégré). Vide = tous les ingrédients (jamais les toppings).")]
         [field: SerializeField, FormerlySerializedAs("<CraftableIngredients>k__BackingField")]
         public IngredientData[] AcceptedIngredients { get; private set; }
+
+        [field: Tooltip("Son joué pendant la chauffe, en 3D sur la machine, coupé quand c'est prêt (boucle de la marmite, du chauffe-lait...).")]
+        [field: SerializeField] public SoundID WorkSound { get; private set; }
 
         public override string DisplayName => NameOrAssetName(MachineName);
     }

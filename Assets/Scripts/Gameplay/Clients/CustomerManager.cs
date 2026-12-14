@@ -36,6 +36,8 @@ namespace CozyGame.Gameplay.Clients
         [SerializeField] private ReputationManager reputation;
 
         private readonly System.Random random = new();
+        // Tous les clients encore dans la scène : celui à servir et ceux qui s'en vont.
+        private readonly List<Customer> present = new();
         private float timer;
         private bool warnedNoRecipe;
         private CustomerOrder scriptedOrder;
@@ -77,6 +79,26 @@ namespace CozyGame.Gameplay.Clients
         /// null annule une commande scriptée pas encore utilisée.
         /// </summary>
         public void SetScriptedOrder(CustomerOrder order) => scriptedOrder = order;
+
+        /// <summary>
+        /// Retire tout de suite tous les clients de la scène, y compris ceux qui s'en vont encore (fin de journée, derrière
+        /// le récap : on ne doit pas les voir partir au début de la journée suivante). <see cref="CustomerLeft"/> est signalé pour chacun.
+        /// </summary>
+        public void RemoveAllCustomers()
+        {
+            Current = null;
+            var removed = new List<Customer>(present);
+            present.Clear();
+            foreach (Customer customer in removed)
+            {
+                if (customer == null)
+                    continue;
+
+                Unsubscribe(customer);
+                Destroy(customer.gameObject);
+                CustomerLeft?.Invoke(customer);
+            }
+        }
 
         /// <summary>Debug : fait venir un client tout de suite, même stand fermé. False s'il y en a déjà un.</summary>
         public bool CallNextCustomerNow()
@@ -129,6 +151,7 @@ namespace CozyGame.Gameplay.Clients
             // Le modèle peut être un objet inactif de la scène.
             customer.gameObject.SetActive(true);
             Current = customer;
+            present.Add(customer);
 
             customer.ArrivedAtWindow += OnArrivedAtWindow;
             customer.OrderTaken += OnOrderTaken;
@@ -181,13 +204,18 @@ namespace CozyGame.Gameplay.Clients
 
         private void OnLeft(Customer customer)
         {
+            present.Remove(customer);
+            Unsubscribe(customer);
+            CustomerLeft?.Invoke(customer);
+        }
+
+        private void Unsubscribe(Customer customer)
+        {
             customer.ArrivedAtWindow -= OnArrivedAtWindow;
             customer.OrderTaken -= OnOrderTaken;
             customer.DrinkServed -= OnDrinkServed;
             customer.OrderCompleted -= OnOrderCompleted;
             customer.Left -= OnLeft;
-
-            CustomerLeft?.Invoke(customer);
         }
     }
 }

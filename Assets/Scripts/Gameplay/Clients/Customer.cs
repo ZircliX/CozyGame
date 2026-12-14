@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using CozyGame.Core;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Interaction;
@@ -24,6 +25,18 @@ namespace CozyGame.Gameplay.Clients
             Leaving,
         }
 
+        [Tooltip("Accessoires du bonhomme (bonnet, écharpe...) : ils prennent tous la même couleur, tirée au hasard à l'apparition du client.")]
+        [SerializeField] private MeshRenderer[] snowmanParts = Array.Empty<MeshRenderer>();
+        [Tooltip("Saturation de la couleur des accessoires (0-1).")]
+        [SerializeField, Range(0f, 1f)] private float partsSaturation = 0.35f;
+        [Tooltip("Luminosité de la couleur des accessoires (0-1).")]
+        [SerializeField, Range(0f, 1f)] private float partsValue = 1f;
+
+        private float stepTimer;
+
+        private static readonly int BaseColorId = Shader.PropertyToID("_BaseColor");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+
         private Vector3[] exitPath = Array.Empty<Vector3>();
 
         public CustomerOrder Order { get; private set; }
@@ -40,6 +53,27 @@ namespace CozyGame.Gameplay.Clients
         public event Action<Customer> OrderCompleted;
         /// <summary>Le client, entièrement servi, a atteint la sortie ; il est détruit juste après.</summary>
         public event Action<Customer> Left;
+
+        private void Awake()
+        {
+            ColorParts(Color.HSVToRGB(UnityEngine.Random.value, partsSaturation, partsValue));
+        }
+
+        // Par property block : le material partagé ne change pas, les clients déjà là gardent leur couleur.
+        private void ColorParts(Color color)
+        {
+            var block = new MaterialPropertyBlock();
+            foreach (MeshRenderer part in snowmanParts)
+            {
+                if (part == null)
+                    continue;
+
+                part.GetPropertyBlock(block);
+                block.SetColor(BaseColorId, color);
+                block.SetColor(ColorId, color);
+                part.SetPropertyBlock(block);
+            }
+        }
 
         /// <summary>Donne sa commande au client et l'envoie tout droit vers la fenêtre.</summary>
         public void Begin(CustomerOrder order, Vector3 windowPosition, Vector3 exitPosition) =>
@@ -65,6 +99,7 @@ namespace CozyGame.Gameplay.Clients
                 return;
 
             IsOrderTaken = true;
+            GameAudio.Play(GameAudio.Sounds.SnowmanTalk, transform);
             OrderTaken?.Invoke(this);
         }
 
@@ -82,6 +117,8 @@ namespace CozyGame.Gameplay.Clients
             DrinkResult result = Order.Serve(cup.Ingredients, cup.Toppings);
             if (cup.TryGetComponent(out Carryable carryable))
                 carryable.Release();
+
+            GameAudio.Play(result.IsSuccess ? GameAudio.Sounds.SnowmanHappy : GameAudio.Sounds.SnowmanUnhappy, transform);
 
             DrinkServed?.Invoke(this, result);
 
@@ -132,6 +169,8 @@ namespace CozyGame.Gameplay.Clients
         /// <summary>Passe par chaque point dans l'ordre. Renvoie false si le client a été détruit en route.</summary>
         private async Awaitable<bool> FollowAsync(Vector3[] path)
         {
+            // Premier pas tout de suite.
+            stepTimer = 0f;
             foreach (Vector3 point in path)
             {
                 if (!await MoveToAsync(point))
@@ -148,6 +187,7 @@ namespace CozyGame.Gameplay.Clients
             {
                 while ((transform.position - target).sqrMagnitude > 0.0001f)
                 {
+                    Step(Time.deltaTime);
                     Vector3 next = Vector3.MoveTowards(transform.position, target, GameMetrics.Global.CustomerMoveSpeed * Time.deltaTime);
                     Vector3 direction = next - transform.position;
                     direction.y = 0f;
@@ -165,6 +205,17 @@ namespace CozyGame.Gameplay.Clients
 
             transform.position = target;
             return true;
+        }
+
+        // Un pas toutes les SnowmanStepInterval secondes tant qu'il marche.
+        private void Step(float deltaTime)
+        {
+            stepTimer -= deltaTime;
+            if (stepTimer > 0f)
+                return;
+
+            stepTimer = GameAudio.Sounds.SnowmanStepInterval;
+            GameAudio.Play(GameAudio.Sounds.SnowmanStep, transform);
         }
     }
 }

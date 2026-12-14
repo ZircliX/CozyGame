@@ -1,0 +1,137 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b05fe2a02da5c9f46868f25ef828f78b, type: 3}
+  m_Name: GameSounds
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Audio.GameSounds
+  <MenuMusic>k__BackingField:
+    _entity: {fileID: 11400000, guid: e0f2063de2f3d4ba7b28f2749dc32798, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <GameplayMusic>k__BackingField:
+    _entity: {fileID: 11400000, guid: f5b0b3e935fee4cb4aea7b2fed4b5ef4, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <MusicCrossfade>k__BackingField: 1.5
+  <DuckedMusicVolume>k__BackingField: 0.4
+  <ButtonClick>k__BackingField:
+    _entity: {fileID: 11400000, guid: 4a0e492ec00874bb08d30a838eeabd3f, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <DialogueOpen>k__BackingField:
+    _entity: {fileID: 11400000, guid: 2c3bda473d0694a23b42e593bd940b95, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <DialogueClose>k__BackingField:
+    _entity: {fileID: 11400000, guid: b8e321ea902564967a4ac0ed4d12c483, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <OrderDisplay>k__BackingField:
+    _entity: {fileID: 11400000, guid: 7d1c057e41b814eff855c66bdd75e4ad, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <OrderDisplayDelay>k__BackingField: 0.35
+  <OrderResultGood>k__BackingField:
+    _entity: {fileID: 11400000, guid: ef6aee01a25414a0eaa9817d0ffbc65e, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <OrderResultBad>k__BackingField:
+    _entity: {fileID: 11400000, guid: 3b519935461ba45358bcd29d4b13e478, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ReputationGain>k__BackingField:
+    _entity: {fileID: 11400000, guid: fae9139c8ccb547ab8b43c66a65641f0, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ReputationLoss>k__BackingField:
+    _entity: {fileID: 11400000, guid: 3e3afa5d444b64c34962217794741380, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ReputationDelay>k__BackingField: 0.5
+  <RecipePopup>k__BackingField:
+    _entity: {fileID: 11400000, guid: 5a9e2a3bf097748859bad90392e4283c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <Unlock>k__BackingField:
+    _entity: {fileID: 11400000, guid: 113b1450d99a64f44ab64bc83ac66095, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <NotebookOpen>k__BackingField:
+    _entity: {fileID: 11400000, guid: 35cc65ac477af4eee8920af089894b06, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <NotebookClose>k__BackingField:
+    _entity: {fileID: 11400000, guid: 8a72c56625ef54a11948c2875cc75b8d, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <SignFlip>k__BackingField:
+    _entity: {fileID: 11400000, guid: 4a0e492ec00874bb08d30a838eeabd3f, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <SnowmanStep>k__BackingField:
+    _entity: {fileID: 11400000, guid: 0100941ef20414a849838f88e240bb25, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <SnowmanStepInterval>k__BackingField: 0.4
+  <SnowmanTalk>k__BackingField:
+    _entity: {fileID: 11400000, guid: 83d690d5274a24a429ee6ffe62895e1d, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <SnowmanHappy>k__BackingField:
+    _entity: {fileID: 11400000, guid: a9c556dfb9d00464382a3add5aec36f3, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <SnowmanUnhappy>k__BackingField:
+    _entity: {fileID: 11400000, guid: 796c7355bd1a04db496f9c0404b42605, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <BottlePickup>k__BackingField:
+    _entity: {fileID: 11400000, guid: 4daea5a89754743e890c84b8d913fcd7, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <BottlePour>k__BackingField:
+    _entity: {fileID: 11400000, guid: ed041e195f0ab413b9d9541f8441db2a, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <BottleReturn>k__BackingField:
+    _entity: {fileID: 11400000, guid: c504826f363f6449ea62a9f9c7829f12, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <CupPickup>k__BackingField:
+    _entity: {fileID: 11400000, guid: 149dc0980e0204b50b9005125c8f64f9, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <CupFill>k__BackingField:
+    _entity: {fileID: 11400000, guid: b0bde38d8cfa947b384f3c69ab59950c, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <CupPlace>k__BackingField:
+    _entity: {fileID: 11400000, guid: 226d94242b1b64db0b6ed263915cac33, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ToppingPickup>k__BackingField:
+    _entity: {fileID: 11400000, guid: 0f9ed6cbe817b45bfa3ae7636e120528, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ToppingAdd>k__BackingField:
+    _entity: {fileID: 11400000, guid: 348f0a71ffbc244758e39f998f1caf67, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}
+  <ToppingAddOverrides>k__BackingField:
+  - Topping: {fileID: 11400000, guid: 739c3f4a487709748b09747f2f8a10f8, type: 2}
+    Sound:
+      _entity: {fileID: 11400000, guid: 1d6e37f98b98248f59552ec4ad684325, type: 2}
+      ID: 0
+      <DebugObject>k__BackingField: {fileID: 0}
+  <DrinkDiscard>k__BackingField:
+    _entity: {fileID: 11400000, guid: e0989c84893714a65974f74bab61a379, type: 2}
+    ID: 0
+    <DebugObject>k__BackingField: {fileID: 0}

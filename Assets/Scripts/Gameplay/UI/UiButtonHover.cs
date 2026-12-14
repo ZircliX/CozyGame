@@ -1,6 +1,8 @@
-﻿using DG.Tweening;
+﻿using CozyGame.Gameplay.Audio;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 namespace CozyGame.Gameplay.UI
 {
@@ -27,6 +29,9 @@ namespace CozyGame.Gameplay.UI
 
         public void OnPointerClick(PointerEventData eventData)
         {
+            if (!TryGetComponent(out Selectable selectable) || selectable.IsInteractable())
+                GameAudio.Play(GameAudio.Sounds.ButtonClick);
+
             transform.DOKill();
             transform.localScale = baseScale;
             transform.DOPunchScale(baseScale * 0.12f, 0.25f, 6, 0.6f).SetLink(gameObject);

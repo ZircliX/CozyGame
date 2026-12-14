@@ -1,7 +1,9 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Ami.BroAudio;
 using CozyGame.Core;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -31,11 +33,26 @@ namespace CozyGame.Tests.PlayMode
         private TutorialDay tutorial;
         private GameObject hud;
 
+        private readonly List<SoundID> played = new();
+
         [SetUp]
-        public void SetUp() => TestWorld.Begin();
+        public void SetUp()
+        {
+            TestWorld.Begin();
+            played.Clear();
+            GameAudio.Played += OnPlayed;
+        }
 
         [TearDown]
-        public void TearDown() => TestWorld.End();
+        public void TearDown()
+        {
+            GameAudio.Played -= OnPlayed;
+            TestWorld.End();
+        }
+
+        private void OnPlayed(SoundID id) => played.Add(id);
+
+        private int Played(SoundID id) => played.Count(sound => sound.Equals(id));
 
         /// <summary>
         /// Boucle de jeu (table : niveau 0 = Vin chaud, 10 = Cidre chaud + Jus de pomme chaud, 30 = Chantilly),
@@ -871,6 +888,110 @@ namespace CozyGame.Tests.PlayMode
             cup.TryAdd(TestWorld.Ingredient("Sugar"));
             yield return null;
             Assert.AreEqual("Milk, Sugar", Text("Cup_Content_Panel/Cup_Content_Title"), "Mélange qui n'est pas une recette : ses ingrédients.");
+        }
+
+        // ---------- Sons du HUD ----------
+
+        [UnityTest]
+        public IEnumerator Sound_Talk_BubbleOpensWithTheOrder_ThenClosesOnTheNextAction()
+        {
+            CreateWorld();
+            day.OpenStand();
+            yield return WaitForWaitingCustomer();
+
+            customers.Current.TakeOrder();
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.DialogueOpen), "La bulle s'ouvre.");
+            Assert.AreEqual(1, Played(GameAudio.Sounds.OrderDisplay), "La commande apparaît.");
+            Assert.AreEqual(0, Played(GameAudio.Sounds.DialogueClose));
+
+            PlaceInSight(TestWorld.Create<Carryable>("Test Bottle", bottle => bottle.gameObject.AddComponent<BoxCollider>()));
+            Assert.IsTrue(player.TryInteract());
+            Assert.IsTrue(player.Hands.IsHolding);
+            player.Hands.Release();
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.DialogueClose), "La bulle se ferme une seule fois.");
+        }
+
+        [UnityTest]
+        public IEnumerator Sound_ServedDrinks_ResultJingleThenReputation()
+        {
+            CreateWorld(twoDrinksChance: 1f);
+            day.OpenStand();
+            yield return WaitForWaitingCustomer();
+            Customer customer = customers.Current;
+            customer.TakeOrder();
+            yield return null;
+
+            customer.Serve(TestWorld.CreateCup(customer.Order.Drinks[0].Recipe.Ingredients));
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.OrderResultGood), "Boisson réussie.");
+            Assert.AreEqual(1, Played(GameAudio.Sounds.ReputationGain), "La réputation monte.");
+
+            customer.Serve(TestWorld.CreateCup(TestWorld.Ingredient("Milk")));
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.OrderResultBad), "Boisson ratée.");
+        }
+
+        [UnityTest]
+        public IEnumerator Sound_ReputationLoss()
+        {
+            CreateWorld();
+            yield return null;
+            reputation.AddReputation(5);
+            reputation.AddReputation(-3);
+            Assert.AreEqual(1, Played(GameAudio.Sounds.ReputationGain));
+            Assert.AreEqual(1, Played(GameAudio.Sounds.ReputationLoss));
+        }
+
+        [UnityTest]
+        public IEnumerator Sound_Unlocks_RecipeFanfare_OtherUnlockJingle()
+        {
+            CreateWorld();
+            FastBanner();
+            RecipeBookView book = hud.GetComponent<RecipeBookView>();
+            yield return null;
+
+            reputation.AddReputation(10);
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.RecipePopup), "Une annonce de recette, même pour deux recettes d'un coup.");
+            yield return TestWorld.WaitFor(() => book.IsOpen, 3f);
+            Assert.AreEqual(2, Played(GameAudio.Sounds.RecipePopup), "La seconde recette a aussi son annonce.");
+            Assert.AreEqual(1, Played(GameAudio.Sounds.NotebookOpen), "Le carnet s'ouvre sur les recettes.");
+            book.Close();
+
+            reputation.AddReputation(20);
+            yield return null;
+            Assert.AreEqual(1, Played(GameAudio.Sounds.Unlock), "Topping débloqué.");
+        }
+
+        [UnityTest]
+        public IEnumerator Sound_RecipeBook_OpenAndClose()
+        {
+            CreateWorld();
+            RecipeBookView book = hud.GetComponent<RecipeBookView>();
+            yield return null;
+
+            book.Close();
+            Assert.AreEqual(0, Played(GameAudio.Sounds.NotebookClose), "Déjà fermé : pas de son.");
+            book.Toggle();
+            book.Open();
+            Assert.AreEqual(1, Played(GameAudio.Sounds.NotebookOpen), "Ouvert une fois.");
+            book.Toggle();
+            Assert.AreEqual(1, Played(GameAudio.Sounds.NotebookClose));
+        }
+
+        [UnityTest]
+        public IEnumerator Sound_UiButton_Click()
+        {
+            CreateWorld();
+            yield return null;
+            UiButtonHover button = hud.GetComponentsInChildren<UiButtonHover>(true).FirstOrDefault();
+            Assert.IsNotNull(button, "Le HUD a des boutons animés.");
+
+            button.OnPointerClick(new PointerEventData(EventSystem.current));
+
+            Assert.AreEqual(1, Played(GameAudio.Sounds.ButtonClick));
         }
     }
 }

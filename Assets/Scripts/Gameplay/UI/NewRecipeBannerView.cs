@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Days;
 using CozyGame.Gameplay.Progression;
@@ -133,6 +134,7 @@ namespace CozyGame.Gameplay.UI
             ReplaceIcon(IconOf(item));
             HudLocator.SetVisible(icon, false);
             HudLocator.SetVisible(panel, true);
+            GameAudio.PlayJingle(item is RecipeData ? GameAudio.Sounds.RecipePopup : GameAudio.Sounds.Unlock);
             UiAnimations.PopIn(panel != null ? panel.transform : null, 0.25f);
 
             // Le cadeau surgit, puis le texte apparaît dessous. Spawn d'abord : il termine l'effacement précédent (qui le cache).

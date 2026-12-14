@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.CupAdditionData
   <Name>k__BackingField: Chocolat au lait en poudre
   <RequiredLevel>k__BackingField: 0
-  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: 9f74a13152dad544abedc7538eb3182c, type: 2}
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: 0d0ae046f4537c243ae9ca85367062f3, type: 2}

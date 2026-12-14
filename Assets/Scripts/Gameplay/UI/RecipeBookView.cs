@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Progression;
@@ -104,7 +105,10 @@ namespace CozyGame.Gameplay.UI
             Rebuild();
             overlay.SetActive(true);
             if (!wasOpen)
+            {
                 UiAnimations.PopIn(overlay.transform, openDuration);
+                GameAudio.Play(GameAudio.Sounds.NotebookOpen);
+            }
             if (controlLock != null)
                 controlLock.Lock(this);
         }
@@ -128,7 +132,8 @@ namespace CozyGame.Gameplay.UI
         public void Close()
         {
             highlighted.Clear();
-            HudLocator.SetVisible(overlay, false);
+            if (HudLocator.SetVisibleChanged(overlay, false))
+                GameAudio.Play(GameAudio.Sounds.NotebookClose);
             if (controlLock != null)
                 controlLock.Unlock(this);
         }

@@ -6,6 +6,7 @@
         "CozyGame.Gameplay",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
+        "BroAudio",
         "Unity.InputSystem",
         "Unity.TextMeshPro",
         "UnityEngine.UI"

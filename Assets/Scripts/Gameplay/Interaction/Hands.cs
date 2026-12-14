@@ -1,4 +1,5 @@
 ﻿using System;
+using CozyGame.Gameplay.Audio;
 using UnityEngine;
 
 namespace CozyGame.Gameplay.Interaction
@@ -51,19 +52,32 @@ namespace CozyGame.Gameplay.Interaction
 
             item.AttachTo(this, holdPoint, collidersEnabled: false, item.HeldPosition, ViewerFacing() * item.HeldRotation);
             SetHeld(item);
+            GameAudio.Play(GameAudio.Sounds.PickupSound(item));
             return true;
         }
 
-        public bool PlaceIn(ItemSlot slot) => IsHolding && slot != null && slot.TryPlace(Held);
+        public bool PlaceIn(ItemSlot slot) => slot != null && PlaceIn(slot, slot.transform.position);
 
         /// <summary>Pose l'objet tenu sur le point libre du slot le plus proche de <paramref name="near"/>.</summary>
-        public bool PlaceIn(ItemSlot slot, Vector3 near) => IsHolding && slot != null && slot.TryPlace(Held, near);
+        public bool PlaceIn(ItemSlot slot, Vector3 near)
+        {
+            Carryable item = Held;
+            if (item == null || slot == null || !slot.TryPlace(item, near))
+                return false;
+
+            GameAudio.Play(GameAudio.Sounds.PlaceSound(item), item.transform);
+            return true;
+        }
 
         /// <summary>Lâche l'objet tenu : il retourne à sa place, ou disparaît s'il vient d'une source.</summary>
         public void Release()
         {
-            if (IsHolding)
-                Held.Release();
+            if (!IsHolding)
+                return;
+
+            // Avant de lâcher : une tasse lâchée est vidée.
+            GameAudio.Play(GameAudio.Sounds.ReleaseSound(Held));
+            Held.Release();
         }
 
         /// <summary>Rotation (autour de la verticale seulement) qui oriente l'avant de l'objet vers l'œil.</summary>

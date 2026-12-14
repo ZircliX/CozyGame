@@ -14,5 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.CupAdditionData
   <Name>k__BackingField: Chocolat blanc en poudre
   <RequiredLevel>k__BackingField: 0
-  <LiquidMaterial>k__BackingField: {fileID: 0}
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: 8fbe4d49ca27d074abf7bac6689421d2, type: 2}
   <SurfaceVisual>k__BackingField: {fileID: 3822008381407437593, guid: bb4943b76088ecd4e8855404d791b60d, type: 3}

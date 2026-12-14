@@ -28,7 +28,7 @@ MonoBehaviour:
   <PlayerMoveSpeed>k__BackingField: 2.5
   <InteractionRange>k__BackingField: 2.5
   <HoldDuration>k__BackingField: 0.8
-  <MouseSensitivity>k__BackingField: 0.05
+  <MouseSensitivity>k__BackingField: 0.03
   <GamepadSensitivity>k__BackingField: 180
   <InvertY>k__BackingField: 0
   <CupMaxIngredients>k__BackingField: 4

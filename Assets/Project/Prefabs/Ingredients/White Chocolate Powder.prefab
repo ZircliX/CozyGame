@@ -70,6 +70,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Interaction.Carryable
   returnDuration: 0.35
+  heldRotation: {x: 0, y: 0, z: 0}
+  heldPosition: {x: 0, y: 0, z: 0}
 --- !u!114 &7456645130085603457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -131,6 +133,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 59179849d612c964697e3d352e92b981, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 74919733be4c8954ca2b831e0dce31a4, type: 2}
     - target: {fileID: 919132149155446097, guid: 59179849d612c964697e3d352e92b981, type: 3}
       propertyPath: m_Name
       value: White_Chocolate_Spoon
@@ -193,6 +199,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 9e3befbfc7dce55428a6f506e5712608, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 74919733be4c8954ca2b831e0dce31a4, type: 2}
     - target: {fileID: 919132149155446097, guid: 9e3befbfc7dce55428a6f506e5712608, type: 3}
       propertyPath: m_Name
       value: Spoon

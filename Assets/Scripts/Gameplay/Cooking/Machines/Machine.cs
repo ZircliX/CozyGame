@@ -1,4 +1,6 @@
 ﻿using System;
+using Ami.BroAudio;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
@@ -33,6 +35,11 @@ namespace CozyGame.Gameplay.Cooking
         public float Progress { get; private set; }
 
         public event Action<Machine> StateChanged;
+
+        private IAudioPlayer workPlayer;
+
+        // Coupé si la machine disparaît en pleine chauffe.
+        protected virtual void OnDestroy() => StopWorkSound();
 
         public virtual bool CanInteract(PlayerInteraction interactor)
         {
@@ -101,6 +108,7 @@ namespace CozyGame.Gameplay.Cooking
 
         private void Pour(Ingredient bottle)
         {
+            GameAudio.Play(GameAudio.Sounds.BottlePour, transform);
             bottle.Carryable.Release();
             StartWork(bottle.Data);
         }
@@ -116,6 +124,7 @@ namespace CozyGame.Gameplay.Cooking
         {
             Progress = 0f;
             SetState(MachineState.Working);
+            workPlayer = GameAudio.Play(data.WorkSound, transform);
             try
             {
                 for (float time = 0f; time < data.WorkDuration; time += Time.deltaTime)
@@ -131,12 +140,21 @@ namespace CozyGame.Gameplay.Cooking
             }
 
             Progress = 1f;
+            StopWorkSound();
             SetState(MachineState.Ready);
+        }
+
+        private void StopWorkSound()
+        {
+            if (data != null)
+                GameAudio.Stop(workPlayer, data.WorkSound);
+            workPlayer = null;
         }
 
         private void Fill(Container cup)
         {
             cup.TryAdd(Content);
+            GameAudio.Play(GameAudio.Sounds.CupFill, transform);
             Content = null;
             Progress = 0f;
             SetState(MachineState.Empty);

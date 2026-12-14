@@ -20,13 +20,13 @@ MonoBehaviour:
     Volume: 1
     Delay: 0
     StartPosition: 0
-    EndPosition: 0
+    EndPosition: 0.396
     FadeIn: 0
-    FadeOut: 0
+    FadeOut: 0.413
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: 51351182353e74ea59a806465e09dd82, type: 2}
   <AudioType>k__BackingField: 8
-  <MasterVolume>k__BackingField: 1
+  <MasterVolume>k__BackingField: 0.734661
   <Loop>k__BackingField: 0
   <SeamlessLoop>k__BackingField: 0
   <TransitionTime>k__BackingField: 0

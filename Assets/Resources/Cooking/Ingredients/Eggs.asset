@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Cooking.CupAdditionData
   <Name>k__BackingField: Œufs
   <RequiredLevel>k__BackingField: 0
+  <LiquidMaterial>k__BackingField: {fileID: 2100000, guid: 42451477ce614e14a8e1edb29c30224a, type: 2}

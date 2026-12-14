@@ -58,7 +58,7 @@ MonoBehaviour:
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: 0eca4ea783ced4a959820ce149390ac3, type: 2}
   <AudioType>k__BackingField: 8
-  <MasterVolume>k__BackingField: 1.1534998
+  <MasterVolume>k__BackingField: 0.8715219
   <Loop>k__BackingField: 0
   <SeamlessLoop>k__BackingField: 0
   <TransitionTime>k__BackingField: 0

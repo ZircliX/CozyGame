@@ -46,6 +46,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed8f9e1ed7a4fdcaa2edced49b5d6dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Clients.Customer
+  snowmanParts:
+  - {fileID: 8679465715659335849}
+  - {fileID: 9091448563253221397}
+  - {fileID: 3709897197597296822}
 --- !u!136 &7065795881426827229
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -230,8 +234,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+--- !u!23 &3709897197597296822 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: -1832767803372238986, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+  m_PrefabInstance: {fileID: 6191465135961837504}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &5937496662955386923 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+  m_PrefabInstance: {fileID: 6191465135961837504}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &8679465715659335849 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3287390963113584489, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+  m_PrefabInstance: {fileID: 6191465135961837504}
+  m_PrefabAsset: {fileID: 0}
+--- !u!23 &9091448563253221397 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3154719795325769685, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
   m_PrefabInstance: {fileID: 6191465135961837504}
   m_PrefabAsset: {fileID: 0}

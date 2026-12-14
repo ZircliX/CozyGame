@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using CozyGame.Core;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
@@ -51,7 +52,10 @@ namespace CozyGame.Gameplay.Cooking
 
             // Compté ici et non dans TryAdd, que la machine appelle aussi pour remplir la tasse.
             if (TryAdd(ingredient.Data))
+            {
                 CookingEvents.RaiseIngredientUsed(ingredient.Data);
+                GameAudio.Play(GameAudio.Sounds.AddSound(ingredient.Data), transform);
+            }
 
             // L'ingrédient tenu est maintenant dans la tasse : l'objet en main disparaît.
             ingredient.Carryable.Release();

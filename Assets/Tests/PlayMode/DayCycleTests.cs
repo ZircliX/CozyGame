@@ -189,6 +189,32 @@ namespace CozyGame.Tests.PlayMode
         }
 
         [UnityTest]
+        public IEnumerator ConfirmRecap_CustomerStillWalkingAway_IsRemovedBeforeTheNextDay()
+        {
+            CreateLoop(1f);
+            Transform farExit = new GameObject("Far Exit").transform;
+            farExit.position = new Vector3(0f, 0f, 40f);
+            TestWorld.SetField(customers, "exitPoint", farExit);
+            var left = new List<Customer>();
+            customers.CustomerLeft += left.Add;
+            day.OpenStand();
+            yield return TestWorld.WaitFor(() => customers.Current != null && customers.Current.State == Customer.CustomerState.Waiting);
+            Customer present = customers.Current;
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Closing, 3f);
+            yield return TestWorld.ServeWholeOrder(present);
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Recap, 2f);
+            Assert.AreEqual(Customer.CustomerState.Leaving, present.State, "Précondition : le client est encore en chemin.");
+
+            day.ConfirmRecap();
+            yield return null;
+
+            Assert.IsTrue(present == null, "Le client qui s'en allait ne doit plus être là au début de la journée suivante.");
+            Assert.AreEqual(0, Object.FindObjectsByType<Customer>().Length);
+            CollectionAssert.AreEqual(new[] { present }, left, "Son départ est signalé (le ticket de commande se range).");
+            Assert.IsNull(customers.Current);
+        }
+
+        [UnityTest]
         public IEnumerator Recap_IngredientsUsedDuringRecap_NotCounted()
         {
             CreateLoop(0.5f, firstCustomerDelay: 10f);

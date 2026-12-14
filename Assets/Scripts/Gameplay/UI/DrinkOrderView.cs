@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
 using DG.Tweening;
@@ -115,6 +116,7 @@ namespace CozyGame.Gameplay.UI
 
             panel.gameObject.SetActive(true);
             LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+            GameAudio.Play(GameAudio.Sounds.OrderDisplay, GameAudio.Sounds.OrderDisplayDelay);
 
             // Arrive d'au-dessus de l'écran.
             panel.DOKill();
@@ -218,6 +220,8 @@ namespace CozyGame.Gameplay.UI
         {
             if (result == null)
                 return;
+
+            GameAudio.PlayJingle(result.IsSuccess ? GameAudio.Sounds.OrderResultGood : GameAudio.Sounds.OrderResultBad);
 
             Row row = rows.Find(candidate => candidate.Drink == result.Ordered);
             if (row == null)

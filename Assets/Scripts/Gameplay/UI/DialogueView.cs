@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -57,12 +58,19 @@ namespace CozyGame.Gameplay.UI
             if (dialogueText != null)
                 dialogueText.text = customer.Order != null && customer.Order.Greeting != null ? customer.Order.Greeting : Sentence(customer.Order);
 
-            HudLocator.SetVisible(panel, true);
+            if (HudLocator.SetVisibleChanged(panel, true))
+                GameAudio.Play(GameAudio.Sounds.DialogueOpen);
         }
 
-        private void OnPlayerAction(PlayerInteraction _) => HudLocator.SetVisible(panel, false);
+        private void OnPlayerAction(PlayerInteraction _) => Hide();
 
-        private void OnOrderCompleted(Customer customer) => HudLocator.SetVisible(panel, false);
+        private void OnOrderCompleted(Customer customer) => Hide();
+
+        private void Hide()
+        {
+            if (HudLocator.SetVisibleChanged(panel, false))
+                GameAudio.Play(GameAudio.Sounds.DialogueClose);
+        }
 
         private string Sentence(CustomerOrder order)
         {

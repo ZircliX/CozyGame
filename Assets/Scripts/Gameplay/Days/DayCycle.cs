@@ -137,11 +137,15 @@ namespace CozyGame.Gameplay.Days
                 EndDay();
         }
 
-        /// <summary>« OK » sur le récap : journée suivante, 18h, stand fermé.</summary>
+        /// <summary>« OK » sur le récap : journée suivante, 18h, stand fermé, sans les clients qui s'en allaient encore.</summary>
         public void ConfirmRecap()
         {
             if (State != DayState.Recap)
                 return;
+
+            // Le store est encore baissé : ils disparaissent avant qu'il remonte.
+            if (customers != null)
+                customers.RemoveAllCustomers();
 
             Day++;
             elapsed = 0f;
@@ -176,7 +180,7 @@ namespace CozyGame.Gameplay.Days
                 reputation.AddReputation(result.Score);
         }
 
-        // Pas besoin d'attendre qu'il ait disparu : le client s'en va pendant le récap.
+        // Pas besoin d'attendre qu'il ait disparu : le client s'en va pendant le récap (et il est retiré à sa confirmation).
         private void OnOrderCompleted(Customer customer)
         {
             Stats.RecordCustomerServed();

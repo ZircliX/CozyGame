@@ -334,5 +334,84 @@ namespace CozyGame.Tests.PlayMode
             Assert.AreEqual(Customer.CustomerState.Leaving, first.State);
             Assert.AreEqual(0, left, "Le premier est encore en route vers la sortie.");
         }
+
+        // ---------- Couleur des accessoires ----------
+
+        private static readonly int BaseColor = Shader.PropertyToID("_BaseColor");
+
+        // Client avec trois accessoires (bonnet, écharpe, boutons) qui partagent un material, comme le prefab.
+        private static (Customer customer, MeshRenderer[] parts) CreateColoredCustomer(Material shared)
+        {
+            MeshRenderer[] parts = null;
+            Customer customer = TestWorld.Create<Customer>("Test Customer", c =>
+            {
+                parts = Enumerable.Range(0, 3).Select(i =>
+                {
+                    GameObject part = GameObject.CreatePrimitive(PrimitiveType.Cube);
+                    part.transform.SetParent(c.transform, false);
+                    var partRenderer = part.GetComponent<MeshRenderer>();
+                    partRenderer.sharedMaterial = shared;
+                    return partRenderer;
+                }).ToArray();
+                TestWorld.SetField(c, "snowmanParts", parts);
+            });
+            return (customer, parts);
+        }
+
+        private static Material CreateSharedMaterial()
+        {
+            var material = new Material(Shader.Find("Universal Render Pipeline/Lit"));
+            material.SetColor(BaseColor, new Color(0.85f, 1f, 0.65f));
+            return material;
+        }
+
+        private static Color PartColor(Renderer part)
+        {
+            Assert.IsTrue(part.HasPropertyBlock(), $"{part.name} : couleur posée par un property block.");
+            var block = new MaterialPropertyBlock();
+            part.GetPropertyBlock(block);
+            return block.GetColor(BaseColor);
+        }
+
+        [Test]
+        public void Customer_Spawn_PartsGetOneRandomColorWithSaturation35()
+        {
+            Material shared = CreateSharedMaterial();
+            (_, MeshRenderer[] parts) = CreateColoredCustomer(shared);
+
+            Color color = PartColor(parts[0]);
+            Color.RGBToHSV(color, out _, out float saturation, out float value);
+            Assert.AreEqual(0.35f, saturation, 0.01f, $"Saturation de 35 (couleur {color}).");
+            Assert.AreEqual(1f, value, 0.01f, "Couleur claire, comme le material d'origine.");
+            Assert.AreEqual(color, PartColor(parts[1]), "Les trois accessoires ont la même couleur.");
+            Assert.AreEqual(color, PartColor(parts[2]));
+            Object.DestroyImmediate(shared);
+        }
+
+        [Test]
+        public void Customer_Spawn_SharedMaterialUnchanged()
+        {
+            Material shared = CreateSharedMaterial();
+            Color original = shared.GetColor(BaseColor);
+            (_, MeshRenderer[] parts) = CreateColoredCustomer(shared);
+            CreateColoredCustomer(shared);
+
+            Assert.AreSame(shared, parts[0].sharedMaterial, "Pas d'instance de material.");
+            Assert.AreEqual(original, shared.GetColor(BaseColor), "Le material partagé garde sa couleur : les clients déjà là ne changent pas.");
+            Object.DestroyImmediate(shared);
+        }
+
+        [Test]
+        public void Customer_Spawn_ColorsVaryBetweenCustomers()
+        {
+            Material shared = CreateSharedMaterial();
+            Random.InitState(1234);
+            int distinct = Enumerable.Range(0, 8)
+                .Select(_ => PartColor(CreateColoredCustomer(shared).parts[0]))
+                .Select(c => Mathf.RoundToInt(c.r * 50f) * 10000 + Mathf.RoundToInt(c.g * 50f) * 100 + Mathf.RoundToInt(c.b * 50f))
+                .Distinct().Count();
+            Assert.Greater(distinct, 4, "Chaque client tire sa couleur.");
+            Object.DestroyImmediate(shared);
+        }
     }
 }

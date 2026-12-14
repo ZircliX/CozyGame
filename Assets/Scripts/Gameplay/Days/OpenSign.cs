@@ -1,4 +1,5 @@
 ﻿using System;
+using CozyGame.Gameplay.Audio;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
@@ -25,6 +26,7 @@ namespace CozyGame.Gameplay.Days
 
         private Quaternion closedRotation;
         private int flipVersion;
+        private bool shownOpen;
 
         private void Awake()
         {
@@ -59,6 +61,10 @@ namespace CozyGame.Gameplay.Days
         private void OnStateChanged(DayCycle.DayState state)
         {
             bool isOpen = state is DayCycle.DayState.Open or DayCycle.DayState.Closing;
+            // Son seulement quand elle passe côté ouvert (pas en revenant côté fermé).
+            if (isOpen && !shownOpen)
+                GameAudio.Play(GameAudio.Sounds.SignFlip, pivot);
+            shownOpen = isOpen;
             _ = FlipAsync(isOpen ? closedRotation * Quaternion.Euler(openRotation) : closedRotation);
         }
 

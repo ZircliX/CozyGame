@@ -17,7 +17,7 @@ MonoBehaviour:
   _group: {fileID: 0}
   Clips:
   - AudioClip: {fileID: 8300000, guid: 4ac3dac12a2174ea5905c73f24454a19, type: 3}
-    Volume: 0.49427
+    Volume: 0.26524988
     Delay: 0
     StartPosition: 0
     EndPosition: 0
@@ -26,7 +26,7 @@ MonoBehaviour:
     Weight: 0
   <AudioAsset>k__BackingField: {fileID: 11400000, guid: f1eb12e5cf2c44c88920cd0f6b4d43a6, type: 2}
   <AudioType>k__BackingField: 1
-  <MasterVolume>k__BackingField: 0.26483792
+  <MasterVolume>k__BackingField: 1
   <Loop>k__BackingField: 1
   <SeamlessLoop>k__BackingField: 0
   <TransitionTime>k__BackingField: 0

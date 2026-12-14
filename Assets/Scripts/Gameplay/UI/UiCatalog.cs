@@ -29,6 +29,7 @@ namespace CozyGame.Gameplay.UI
             [field: SerializeField] public ToppingData Topping { get; private set; }
             [field: SerializeField, Tooltip("Nom affiché. Vide : celui du topping.")] public string DisplayName { get; private set; }
             [field: SerializeField, Tooltip("Item du panneau de commande (icône, nom, coche/croix).")] public GameObject OrderItem { get; private set; }
+            [field: SerializeField, Tooltip("Petite icône, pour l'annonce « New Topping Unlocked ».")] public GameObject SmallIcon { get; private set; }
         }
 
         [Serializable]

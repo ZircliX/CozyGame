@@ -13,10 +13,13 @@ namespace CozyGame.Gameplay.Clients
 
         public IReadOnlyList<OrderedDrink> Drinks => drinks;
         public bool IsComplete => drinks.TrueForAll(drink => drink.IsServed);
+        /// <summary>Réplique écrite à l'avance (client scripté du tutoriel) ; null : la phrase est construite depuis la commande.</summary>
+        public string Greeting { get; }
 
-        public CustomerOrder(IEnumerable<OrderedDrink> drinks)
+        public CustomerOrder(IEnumerable<OrderedDrink> drinks, string greeting = null)
         {
             this.drinks = drinks != null ? new List<OrderedDrink>(drinks) : new List<OrderedDrink>();
+            Greeting = string.IsNullOrWhiteSpace(greeting) ? null : greeting;
         }
 
         /// <summary>

@@ -43,6 +43,11 @@ namespace CozyGame.Gameplay.Interaction
         private void Awake()
         {
             colliders = GetComponentsInChildren<Collider>(true);
+
+            // Triggers : le rayon du joueur les touche toujours, mais un objet posé tout contre lui ne le repousse pas
+            // (le CharacterController ignore les triggers).
+            foreach (Collider itemCollider in colliders)
+                itemCollider.isTrigger = true;
             homeParent = transform.parent;
             transform.GetLocalPositionAndRotation(out homePosition, out homeRotation);
 
@@ -58,6 +63,21 @@ namespace CozyGame.Gameplay.Interaction
         public void Interact(PlayerInteraction interactor) => interactor.Hands.PickUp(this);
 
         public string GetPrompt(PlayerInteraction interactor) => "Take";
+
+        /// <summary>
+        /// Ce que fait le clic droit maintenu quand on le tient : « Throw away the cup » s'il disparaît une fois lâché
+        /// (créé par une source), « Put back the wine » s'il retourne à sa place.
+        /// </summary>
+        public string ReleasePrompt
+        {
+            get
+            {
+                string itemName = TryGetComponent(out ICarryName named) && !string.IsNullOrEmpty(named.CarryName)
+                    ? named.CarryName
+                    : name.Replace("(Clone)", string.Empty).Trim();
+                return $"{(despawnOnRelease ? "Throw away" : "Put back")} the {itemName.ToLowerInvariant()}";
+            }
+        }
 
         /// <summary>Crée un exemplaire qui disparaîtra (au lieu de retourner à sa place) quand il sera lâché ou utilisé.</summary>
         public static Carryable Spawn(Carryable prefab, Vector3 position, Quaternion rotation)

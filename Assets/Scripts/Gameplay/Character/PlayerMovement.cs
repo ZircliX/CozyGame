@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using CozyGame.Core;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace CozyGame.Gameplay.Character
@@ -7,7 +8,6 @@ namespace CozyGame.Gameplay.Character
     {
         [SerializeField] private CharacterController characterController;
         [SerializeField] private Transform orientation;
-        [SerializeField] private float moveSpeed = 5f;
         [SerializeField] private float gravity = -9.81f;
 
         private Vector3 velocity;
@@ -27,7 +27,7 @@ namespace CozyGame.Gameplay.Character
             move = orientation.TransformDirection(move);
             move = Vector3.ProjectOnPlane(move, Vector3.up).normalized;
             
-            characterController.Move(move * (moveSpeed * Time.deltaTime));
+            characterController.Move(move * (GameMetrics.Global.PlayerMoveSpeed * Time.deltaTime));
 
             velocity.y += gravity * Time.deltaTime;
             characterController.Move(velocity * Time.deltaTime);

@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
+using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,7 +15,8 @@ namespace CozyGame.Gameplay.UI
     /// Une boisson servie reçoit une coche si elle est réussie (score &gt; 0), une croix sinon ; chacun de ses toppings
     /// demandés reçoit une coche s'il était dans la tasse, une croix s'il manquait. Les marques sont posées en bas à droite
     /// de l'icône, quelle que soit la largeur de l'item dans la ligne.
-    /// Le ticket reste affiché pendant que le client servi s'en va, jusqu'à sa sortie ou l'arrivée du client suivant.
+    /// Le ticket descend du haut de l'écran à la prise de commande ; une fois la commande complète, il reste le temps de lire
+    /// les coches puis remonte et disparaît (au plus tard à la sortie du client ou à l'arrivée du suivant).
     /// </summary>
     public class DrinkOrderView : MonoBehaviour
     {
@@ -39,12 +42,20 @@ namespace CozyGame.Gameplay.UI
         [Tooltip("Position du centre de la coche / croix par rapport au centre de l'icône (en bas à droite sur la maquette).")]
         [SerializeField] private Vector2 resultMarkOffset = new(19f, -23f);
 
+        [Tooltip("Durée du glissement du ticket (arrivée et départ), en secondes.")]
+        [SerializeField, Min(0f)] private float slideDuration = 0.35f;
+        [Tooltip("Temps laissé pour lire les coches une fois la commande complète, avant que le ticket remonte, en secondes.")]
+        [SerializeField, Min(0f)] private float hideDelay = 2.5f;
+
         private readonly List<Row> rows = new();
         private Customer shownCustomer;
+        private Vector2 restPosition;
 
         private void Awake()
         {
             PrepareTemplate();
+            if (panel != null)
+                restPosition = panel.anchoredPosition;
             HudLocator.SetVisible(panel != null ? panel.gameObject : null, false);
         }
 
@@ -57,6 +68,7 @@ namespace CozyGame.Gameplay.UI
             customers.CustomerArrived += OnCustomerArrived;
             customers.OrderTaken += OnOrderTaken;
             customers.DrinkServed += OnDrinkServed;
+            customers.OrderCompleted += OnOrderCompleted;
             customers.CustomerLeft += OnCustomerLeft;
         }
 
@@ -68,6 +80,7 @@ namespace CozyGame.Gameplay.UI
             customers.CustomerArrived -= OnCustomerArrived;
             customers.OrderTaken -= OnOrderTaken;
             customers.DrinkServed -= OnDrinkServed;
+            customers.OrderCompleted -= OnOrderCompleted;
             customers.CustomerLeft -= OnCustomerLeft;
         }
 
@@ -102,6 +115,41 @@ namespace CozyGame.Gameplay.UI
 
             panel.gameObject.SetActive(true);
             LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
+
+            // Arrive d'au-dessus de l'écran.
+            panel.DOKill();
+            panel.anchoredPosition = HiddenPosition();
+            panel.DOAnchorPos(restPosition, slideDuration).SetEase(Ease.OutBack, 0.8f).SetLink(panel.gameObject);
+        }
+
+        /// <summary>Juste au-dessus du bord haut de l'écran (le panneau est ancré en haut).</summary>
+        private Vector2 HiddenPosition() => restPosition + Vector2.up * (panel.rect.height + 40f);
+
+        // Commande donnée : le temps de voir les coches, puis le ticket remonte.
+        private void OnOrderCompleted(Customer customer)
+        {
+            if (customer == shownCustomer)
+                _ = SlideOutAsync(customer);
+        }
+
+        private async Awaitable SlideOutAsync(Customer customer)
+        {
+            try
+            {
+                await Awaitable.WaitForSecondsAsync(hideDelay, destroyCancellationToken);
+                if (customer != shownCustomer)
+                    return;
+
+                panel.DOKill();
+                panel.DOAnchorPos(HiddenPosition(), slideDuration).SetEase(Ease.InBack, 0.8f).SetLink(panel.gameObject);
+                await Awaitable.WaitForSecondsAsync(slideDuration, destroyCancellationToken);
+                if (customer == shownCustomer)
+                    Hide();
+            }
+            catch (OperationCanceledException)
+            {
+                // HUD détruit.
+            }
         }
 
         private Row BuildRow(OrderedDrink drink)
@@ -175,9 +223,20 @@ namespace CozyGame.Gameplay.UI
             if (row == null)
                 return;
 
-            HudLocator.SetResult(row.DrinkItem, result.IsSuccess);
+            ShowResult(row.DrinkItem, result.IsSuccess, 0f);
+            float delay = 0f;
             foreach ((ToppingData topping, Transform item) in row.Toppings)
-                HudLocator.SetResult(item, Contains(result.CorrectToppings, topping));
+                ShowResult(item, Contains(result.CorrectToppings, topping), delay += MarkStagger);
+        }
+
+        // Les marques d'une boisson apparaissent l'une après l'autre.
+        private const float MarkStagger = 0.12f;
+
+        private static void ShowResult(Transform item, bool right, float delay)
+        {
+            HudLocator.SetResult(item, right);
+            if (item != null)
+                UiAnimations.Spawn(HudLocator.FindDeep(item, right ? "Result_Right" : "Result_Wrong"), 0.35f, delay);
         }
 
         // Le client servi a disparu : on range son ticket (s'il est toujours affiché).
@@ -198,7 +257,12 @@ namespace CozyGame.Gameplay.UI
         {
             Clear();
             shownCustomer = null;
-            HudLocator.SetVisible(panel != null ? panel.gameObject : null, false);
+            if (panel == null)
+                return;
+
+            panel.DOKill();
+            panel.anchoredPosition = restPosition;
+            HudLocator.SetVisible(panel.gameObject, false);
         }
 
         private void Clear()

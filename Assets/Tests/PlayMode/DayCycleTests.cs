@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -53,10 +54,10 @@ namespace CozyGame.Tests.PlayMode
                 TestWorld.SetField(customers, "spawnPoint", point);
                 TestWorld.SetField(customers, "windowPoint", point);
                 TestWorld.SetField(customers, "exitPoint", point);
-                TestWorld.SetField(customers, "firstCustomerDelay", firstCustomerDelay);
-                TestWorld.SetField(customers, "delayBetweenCustomers", 0.2f);
+                TestWorld.SetMetric(nameof(GameMetrics.FirstCustomerDelay), firstCustomerDelay);
+                TestWorld.SetMetric(nameof(GameMetrics.DelayBetweenCustomers), 0.2f);
 
-                TestWorld.SetField(d, "dayDuration", dayDuration);
+                TestWorld.SetMetric(nameof(GameMetrics.DayDuration), dayDuration);
             });
         }
 
@@ -176,8 +177,13 @@ namespace CozyGame.Tests.PlayMode
             yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Closing, 3f);
 
             yield return TestWorld.ServeWholeOrder(present);
+            float servedAt = Time.time;
 
-            Assert.AreEqual(DayCycle.DayState.Recap, day.State, "Récap dès la dernière boisson servie, sans attendre que le client ait disparu.");
+            Assert.AreEqual(DayCycle.DayState.Closing, day.State, "Une pause avant la fermeture du stand.");
+            yield return TestWorld.WaitFor(() => day.State == DayCycle.DayState.Recap, 2f);
+            Assert.GreaterOrEqual(Time.time - servedAt, GameMetrics.Global.CloseDelayAfterLastCustomer - 0.05f,
+                "Le stand ferme une seconde après le dernier client servi.");
+            Assert.AreEqual(DayCycle.DayState.Recap, day.State, "Récap sans attendre que le client ait disparu.");
             Assert.AreEqual(1, day.LastRecap.CustomersServed);
             Assert.AreEqual(Customer.CustomerState.Leaving, present.State);
         }

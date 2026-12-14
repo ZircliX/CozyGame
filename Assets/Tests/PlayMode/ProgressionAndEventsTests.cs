@@ -104,6 +104,51 @@ namespace CozyGame.Tests.PlayMode
         }
 
         [Test]
+        public void IsAvailable_Ingredient_OnceARecipeUsingItIsUnlocked()
+        {
+            IngredientData wine = TestWorld.Ingredient("Wine");
+            IngredientData cider = TestWorld.Ingredient("Cider");
+            ToppingData cream = TestWorld.Topping("Cream");
+            ReputationManager reputation = TestWorld.CreateReputation(TestWorld.CreateTable(
+                new ReputationLevel(0, TestWorld.Recipe("Mulled Wine")),
+                new ReputationLevel(10, TestWorld.Recipe("Hot Cider"), cream)));
+
+            Assert.IsTrue(reputation.IsAvailable(wine), "Le vin sert au vin chaud, débloqué au départ.");
+            Assert.IsFalse(reputation.IsAvailable(cider));
+            Assert.IsFalse(reputation.IsAvailable(cream), "Un topping n'est disponible que débloqué lui-même.");
+
+            reputation.AddReputation(10);
+
+            Assert.IsTrue(reputation.IsAvailable(cider));
+            Assert.IsTrue(reputation.IsAvailable(cream));
+        }
+
+        [Test]
+        public void UnlockGate_Ingredient_ShownWhenARecipeUsingItUnlocks()
+        {
+            ReputationManager reputation = TestWorld.CreateReputation(TestWorld.CreateTable(
+                new ReputationLevel(0, TestWorld.Recipe("Mulled Wine")),
+                new ReputationLevel(10, TestWorld.Recipe("Hot Cider"))));
+
+            UnlockGate cider = TestWorld.Create<UnlockGate>("Test Cider Bottle", g =>
+            {
+                TestWorld.SetField(g, "unlock", TestWorld.Ingredient("Cider"));
+                TestWorld.SetField(g, "reputation", reputation);
+            });
+            UnlockGate wine = TestWorld.Create<UnlockGate>("Test Wine Bottle", g =>
+            {
+                TestWorld.SetField(g, "unlock", TestWorld.Ingredient("Wine"));
+                TestWorld.SetField(g, "reputation", reputation);
+            });
+            Assert.IsFalse(cider.gameObject.activeSelf, "Pas encore de recette au cidre : bouteille cachée.");
+            Assert.IsTrue(wine.gameObject.activeSelf);
+
+            reputation.AddReputation(10);
+
+            Assert.IsTrue(cider.gameObject.activeSelf);
+        }
+
+        [Test]
         public void AddReputation_ReachingThreshold_UnlocksImmediately()
         {
             ToppingData cream = TestWorld.Topping("Cream");

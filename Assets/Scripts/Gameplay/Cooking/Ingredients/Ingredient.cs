@@ -1,4 +1,4 @@
-using CozyGame.Gameplay.Interaction;
+﻿using CozyGame.Gameplay.Interaction;
 using UnityEngine;
 
 namespace CozyGame.Gameplay.Cooking
@@ -10,11 +10,14 @@ namespace CozyGame.Gameplay.Cooking
     /// ou disparaît (topping créé par une <see cref="ItemSource"/>).
     /// </summary>
     [RequireComponent(typeof(Carryable))]
-    public class Ingredient : MonoBehaviour
+    public class Ingredient : MonoBehaviour, ICarryName
     {
         [SerializeField] private IngredientData data;
 
         public IngredientData Data => data;
+
+        // Nom de l'asset : en anglais, comme l'UI (le nom des données est en français).
+        public string CarryName => data != null ? data.name : null;
         public Carryable Carryable { get; private set; }
 
         private void Awake()

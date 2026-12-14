@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -157,7 +158,7 @@ namespace CozyGame.Tests.PlayMode
                 TestWorld.SetField(m, "windowPoint", point);
                 TestWorld.SetField(m, "exitPoint", point);
                 TestWorld.SetField(m, "reputation", reputation);
-                TestWorld.SetField(m, "firstCustomerDelay", 0f);
+                TestWorld.SetMetric(nameof(GameMetrics.FirstCustomerDelay), 0f);
             });
             Customer taken = null;
             manager.OrderTaken += customer => taken = customer;
@@ -198,7 +199,7 @@ namespace CozyGame.Tests.PlayMode
                 TestWorld.SetField(m, "windowPoint", window);
                 TestWorld.SetField(m, "exitPoint", spawn);
                 TestWorld.SetField(m, "reputation", reputation);
-                TestWorld.SetField(m, "firstCustomerDelay", 0f);
+                TestWorld.SetMetric(nameof(GameMetrics.FirstCustomerDelay), 0f);
             });
             Customer arrived = null;
             manager.CustomerArrived += customer => arrived = customer;
@@ -225,8 +226,8 @@ namespace CozyGame.Tests.PlayMode
                 TestWorld.SetField(m, "windowPoint", point);
                 TestWorld.SetField(m, "exitPoint", point);
                 TestWorld.SetField(m, "reputation", reputation);
-                TestWorld.SetField(m, "firstCustomerDelay", 0f);
-                TestWorld.SetField(m, "delayBetweenCustomers", 0f);
+                TestWorld.SetMetric(nameof(GameMetrics.FirstCustomerDelay), 0f);
+                TestWorld.SetMetric(nameof(GameMetrics.DelayBetweenCustomers), 0f);
             });
             Customer arrived = null;
             int left = 0;
@@ -267,7 +268,7 @@ namespace CozyGame.Tests.PlayMode
         public IEnumerator Customer_WalksItsPaths_ToTheWindowThenAway()
         {
             Customer customer = CreateCustomer();
-            TestWorld.SetField(customer, "moveSpeed", 10f);
+            TestWorld.SetMetric(nameof(GameMetrics.CustomerMoveSpeed), 10f);
             Vector3[] arrival = { new(3f, 0f, 0f), new(3f, 0f, 3f), new(0f, 0f, 3f) };
             Vector3[] exit = { new(-3f, 0f, 3f), new(-3f, 0f, 0f) };
             float maxX = 0f;
@@ -313,8 +314,8 @@ namespace CozyGame.Tests.PlayMode
                 TestWorld.SetField(m, "windowPoint", point);
                 TestWorld.SetField(m, "exitPoint", farExit);
                 TestWorld.SetField(m, "reputation", reputation);
-                TestWorld.SetField(m, "firstCustomerDelay", 0f);
-                TestWorld.SetField(m, "delayBetweenCustomers", 0.1f);
+                TestWorld.SetMetric(nameof(GameMetrics.FirstCustomerDelay), 0f);
+                TestWorld.SetMetric(nameof(GameMetrics.DelayBetweenCustomers), 0.1f);
             });
             Customer completed = null;
             int left = 0;

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Progression;
 using UnityEngine;
@@ -34,17 +35,10 @@ namespace CozyGame.Gameplay.Clients
         [Tooltip("Vide : celui du même GameObject.")]
         [SerializeField] private ReputationManager reputation;
 
-        [SerializeField] private OrderSettings orderSettings = new();
-
-        [Tooltip("Délai avant le premier client après l'ouverture, en secondes.")]
-        [SerializeField, Min(0f)] private float firstCustomerDelay = 1f;
-
-        [Tooltip("Délai entre la dernière boisson servie à un client et l'apparition du suivant, en secondes.")]
-        [SerializeField, Min(0f)] private float delayBetweenCustomers = 0.5f;
-
         private readonly System.Random random = new();
         private float timer;
         private bool warnedNoRecipe;
+        private CustomerOrder scriptedOrder;
 
         /// <summary>
         /// Le client à servir (en route vers la fenêtre ou à la fenêtre), null s'il n'y en a pas.
@@ -72,11 +66,27 @@ namespace CozyGame.Gameplay.Clients
         public void StartAccepting()
         {
             AcceptingCustomers = true;
-            timer = firstCustomerDelay;
+            timer = GameMetrics.Global.FirstCustomerDelay;
         }
 
         /// <summary>Plus de nouveau client ; celui qui est présent reste jusqu'à être servi.</summary>
         public void StopAccepting() => AcceptingCustomers = false;
+
+        /// <summary>
+        /// Le prochain client passera cette commande au lieu d'une commande tirée au hasard (client scripté du tutoriel).
+        /// null annule une commande scriptée pas encore utilisée.
+        /// </summary>
+        public void SetScriptedOrder(CustomerOrder order) => scriptedOrder = order;
+
+        /// <summary>Debug : fait venir un client tout de suite, même stand fermé. False s'il y en a déjà un.</summary>
+        public bool CallNextCustomerNow()
+        {
+            if (Current != null)
+                return false;
+
+            SpawnCustomer();
+            return Current != null;
+        }
 
         private void Update()
         {
@@ -88,10 +98,16 @@ namespace CozyGame.Gameplay.Clients
                 SpawnCustomer();
         }
 
+        private static OrderSettings CurrentOrderSettings()
+        {
+            GameMetrics metrics = GameMetrics.Global;
+            return new OrderSettings(metrics.TwoDrinksChance, metrics.MinToppingsPerDrink, metrics.MaxToppingsPerDrink);
+        }
+
         private void SpawnCustomer()
         {
             List<RecipeData> recipes = reputation != null ? reputation.GetUnlocked<RecipeData>() : new List<RecipeData>();
-            if (recipes.Count == 0 || customerPrefab == null)
+            if ((recipes.Count == 0 && scriptedOrder == null) || customerPrefab == null)
             {
                 if (!warnedNoRecipe)
                     Debug.LogWarning($"{name} : aucun client possible (prefab manquant ou aucune recette débloquée).", this);
@@ -100,7 +116,8 @@ namespace CozyGame.Gameplay.Clients
                 return;
             }
 
-            CustomerOrder order = CustomerOrder.Generate(recipes, reputation.GetUnlocked<ToppingData>(), orderSettings, random);
+            CustomerOrder order = scriptedOrder ?? CustomerOrder.Generate(recipes, reputation.GetUnlocked<ToppingData>(), CurrentOrderSettings(), random);
+            scriptedOrder = null;
             Transform spawn = spawnPoint != null ? spawnPoint : transform;
             Vector3 window = windowPoint != null ? windowPoint.position : spawn.position;
             Vector3 exit = exitPoint != null ? exitPoint.position : spawn.position;
@@ -156,7 +173,7 @@ namespace CozyGame.Gameplay.Clients
             if (customer == Current)
             {
                 Current = null;
-                timer = delayBetweenCustomers;
+                timer = GameMetrics.Global.DelayBetweenCustomers;
             }
 
             OrderCompleted?.Invoke(customer);

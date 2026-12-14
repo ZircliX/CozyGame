@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Interaction;
@@ -22,9 +23,6 @@ namespace CozyGame.Gameplay.Clients
             Waiting,
             Leaving,
         }
-
-        [Tooltip("Vitesse de déplacement, en m/s.")]
-        [SerializeField, Min(0.1f)] private float moveSpeed = 3.5f;
 
         private Vector3[] exitPath = Array.Empty<Vector3>();
 
@@ -150,7 +148,7 @@ namespace CozyGame.Gameplay.Clients
             {
                 while ((transform.position - target).sqrMagnitude > 0.0001f)
                 {
-                    Vector3 next = Vector3.MoveTowards(transform.position, target, moveSpeed * Time.deltaTime);
+                    Vector3 next = Vector3.MoveTowards(transform.position, target, GameMetrics.Global.CustomerMoveSpeed * Time.deltaTime);
                     Vector3 direction = next - transform.position;
                     direction.y = 0f;
                     if (direction.sqrMagnitude > 0.000001f)

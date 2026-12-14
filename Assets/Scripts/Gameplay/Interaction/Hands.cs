@@ -13,6 +13,9 @@ namespace CozyGame.Gameplay.Interaction
                  "un objet aligné sur la caméra serait vu de biais.")]
         [SerializeField] private bool faceViewer = true;
 
+        [Tooltip("Balancement de l'objet tenu quand la caméra tourne ou que le joueur marche.")]
+        [SerializeField] private HandSway sway = new();
+
         public Carryable Held { get; private set; }
         public bool IsHolding => Held != null;
 
@@ -27,6 +30,18 @@ namespace CozyGame.Gameplay.Interaction
 
             component = null;
             return false;
+        }
+
+        private void Awake()
+        {
+            if (holdPoint != null)
+                sway.Begin(holdPoint);
+        }
+
+        private void LateUpdate()
+        {
+            if (holdPoint != null)
+                sway.Apply(holdPoint, Time.deltaTime);
         }
 
         public bool PickUp(Carryable item)
@@ -57,7 +72,8 @@ namespace CozyGame.Gameplay.Interaction
             if (!faceViewer)
                 return Quaternion.identity;
 
-            Vector3 offset = holdPoint.localPosition;
+            // Position de repos : le balancement ne change pas l'orientation de l'objet pris.
+            Vector3 offset = sway.RestPosition;
             return Quaternion.Euler(0f, Mathf.Atan2(offset.x, offset.z) * Mathf.Rad2Deg, 0f);
         }
 

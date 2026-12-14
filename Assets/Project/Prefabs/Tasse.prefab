@@ -356,6 +356,8 @@ MonoBehaviour:
   - {fileID: 3653556487147965488}
   - {fileID: 1864208077725963929}
   - {fileID: 2862805113238946213}
+  minToppingSize: 0.1
+  minToppingEmergence: 0.015
 --- !u!1001 &3117708433381845451
 PrefabInstance:
   m_ObjectHideFlags: 0

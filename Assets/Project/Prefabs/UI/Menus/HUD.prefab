@@ -441,6 +441,7 @@ GameObject:
   - component: {fileID: 6297100967050151427}
   - component: {fileID: 5937304998079649938}
   - component: {fileID: 8432906224709896957}
+  - component: {fileID: 5888594932339521858}
   m_Layer: 5
   m_Name: HUD
   m_TagString: Untagged
@@ -716,6 +717,20 @@ MonoBehaviour:
   player: {fileID: 0}
   ring: {fileID: 6627549033406341181}
   fill: {fileID: 506716343338133909}
+--- !u!114 &5888594932339521858
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4565489733312686851}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 547c041e01110ac46a6d455ceffbc4a6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.UI.InteractionHighlight
+  player: {fileID: 0}
+  controlLock: {fileID: 0}
 --- !u!1 &5117603599354259852
 GameObject:
   m_ObjectHideFlags: 0

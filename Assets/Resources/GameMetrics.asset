@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GameMetrics
   m_EditorClassIdentifier: CozyGame.Core::CozyGame.Core.GameMetrics
   <MenuScene>k__BackingField: Menu
-  <GameScene>k__BackingField: Gameplay
+  <GameScene>k__BackingField: ZircliX_Scene
   <DayDuration>k__BackingField: 300
   <StartHour>k__BackingField: 18
   <EndHour>k__BackingField: 24

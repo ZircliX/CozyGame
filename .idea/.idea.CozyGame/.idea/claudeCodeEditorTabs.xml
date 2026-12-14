@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="dc73a882-3203-40eb-9ee4-473f7a0cc593" />
+    <option name="activeSessionId" value="59429811-af05-4d2b-9591-1b67d61440db" />
     <option name="openSessionIds">
       <list>
         <option value="23274678-6bb6-4f1e-8335-a79c9e84bb8b" />
         <option value="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" />
-        <option value="dc73a882-3203-40eb-9ee4-473f7a0cc593" />
+        <option value="59429811-af05-4d2b-9591-1b67d61440db" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="/sessions/113a53aa-7709-4906-95d3-6d3101cd2619" />
-        <entry key="dc73a882-3203-40eb-9ee4-473f7a0cc593" value="/sessions/c3565866-b532-42b9-8c60-c150360a8b60" />
+        <entry key="59429811-af05-4d2b-9591-1b67d61440db" value="/sessions/new" />
         <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="/sessions/66fff30c-ee0d-4318-b233-803b41d2d108" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="Container.cs et système de cuisine" />
-        <entry key="dc73a882-3203-40eb-9ee4-473f7a0cc593" value="Système de clients et journée" />
+        <entry key="59429811-af05-4d2b-9591-1b67d61440db" value="Claude Code" />
         <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="Accès au tableau Miro" />
       </map>
     </option>

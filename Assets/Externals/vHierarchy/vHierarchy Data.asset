@@ -18,4 +18,4 @@ MonoBehaviour:
   bookmarks: []
   bookmarkedScenePaths:
   - Assets/Scenes/Menu.unity
-  - Assets/Scenes/Gameplay.unity
+  - Assets/Scenes/ZircliX_Scene.unity

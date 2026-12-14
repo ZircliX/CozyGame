@@ -97,6 +97,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -34.171
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing (4)
@@ -171,6 +175,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90.405
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing (3)
@@ -245,6 +253,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90.01
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing (1)
@@ -319,6 +331,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 92.449
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing (5)
@@ -393,6 +409,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -89.665
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing (2)
@@ -467,6 +487,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: -90.511
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: d106a0f2769cda74b822b6d434698740, type: 2}
     - target: {fileID: 919132149155446097, guid: 2e876a4fdd16b4a4ab52096900531c76, type: 3}
       propertyPath: m_Name
       value: Chocolate_Thing

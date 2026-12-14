@@ -46,7 +46,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aed8f9e1ed7a4fdcaa2edced49b5d6dd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Clients.Customer
-  moveSpeed: 3.5
 --- !u!136 &7065795881426827229
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -134,10 +133,98 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: -7948083020325526783, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -7461145228075570139, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -6921609761149138107, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -4967505883898203915, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -4737884732335430938, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -4341415539564173129, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -3764347653241566216, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -3710360274246053511, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -2136916371723958323, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -1832767803372238986, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 506d17aee328b69428fd73b829ba310d, type: 2}
+    - target: {fileID: -1208008614977790705, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: -641422740847502429, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
     - target: {fileID: 919132149155446097, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
       propertyPath: m_Name
       value: SnowMan
       objectReference: {fileID: 0}
+    - target: {fileID: 2504661451760861934, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 3118093470040248372, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 3154719795325769685, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 506d17aee328b69428fd73b829ba310d, type: 2}
+    - target: {fileID: 3287390963113584489, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 506d17aee328b69428fd73b829ba310d, type: 2}
+    - target: {fileID: 3899784809401891311, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 4029845136735271574, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 4527097711624370004, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 4900762387095315409, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 5862519194498214222, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
+    - target: {fileID: 6552575520607005450, guid: e09dc2258f0cc0b4bac722bd19bbc207, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 2d3226318224a114cbed05ebe682d6a8, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

@@ -46,6 +46,26 @@ namespace CozyGame.Gameplay.Progression
 
         public bool IsUnlocked(UnlockableData item) => Progress.IsUnlocked(item);
 
+        /// <summary>
+        /// Utilisable en jeu : débloqué lui-même, ou fourni par un élément débloqué (ingrédient d'une recette débloquée).
+        /// Les bouteilles, poudres, œufs... ne sont pas dans la table : ils apparaissent avec leur première recette.
+        /// </summary>
+        public bool IsAvailable(UnlockableData item)
+        {
+            if (item == null)
+                return false;
+            if (IsUnlocked(item))
+                return true;
+
+            foreach (UnlockableData unlocked in Progress.Unlocked)
+            {
+                if (unlocked != null && unlocked.Provides(item))
+                    return true;
+            }
+
+            return false;
+        }
+
         /// <summary>Les éléments débloqués d'un type donné (recettes, toppings, machines), dans l'ordre de déblocage.</summary>
         public List<T> GetUnlocked<T>() where T : UnlockableData
         {

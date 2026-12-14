@@ -55,7 +55,7 @@ namespace CozyGame.Gameplay.UI
         private void OnOrderTaken(Customer customer)
         {
             if (dialogueText != null)
-                dialogueText.text = Sentence(customer.Order);
+                dialogueText.text = customer.Order != null && customer.Order.Greeting != null ? customer.Order.Greeting : Sentence(customer.Order);
 
             HudLocator.SetVisible(panel, true);
         }

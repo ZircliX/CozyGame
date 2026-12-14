@@ -2,6 +2,7 @@
     "name": "CozyGame.Tests.EditMode",
     "rootNamespace": "CozyGame.Tests.EditMode",
     "references": [
+        "CozyGame.Core",
         "CozyGame.Gameplay",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"

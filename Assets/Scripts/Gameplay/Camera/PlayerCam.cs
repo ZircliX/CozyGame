@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using CozyGame.Core;
+using UnityEngine;
 using UnityEngine.InputSystem;
 
 namespace CozyGame.Gameplay.Camera
@@ -7,11 +8,6 @@ namespace CozyGame.Gameplay.Camera
     {
         [SerializeField] private Transform cameraTransform;
         [SerializeField] private Transform orientation;
-
-        [Header("Sensitivity")]
-        [SerializeField] private float mouseSensitivity = 0.1f;   // degrés par pixel
-        [SerializeField] private float gamepadSensitivity = 180f; // degrés par seconde
-        [SerializeField] private bool invertY;
 
         [Header("Vertical Limits")]
         [SerializeField] private float minPitch = -80f;
@@ -49,11 +45,11 @@ namespace CozyGame.Gameplay.Camera
             // La souris fournit un delta déjà cumulé sur la frame : pas de Time.deltaTime.
             // Le stick fournit une direction, qu'on convertit en vitesse angulaire.
             Vector2 delta = inputIsPointer
-                ? inputVector * mouseSensitivity
-                : inputVector * (gamepadSensitivity * Time.deltaTime);
+                ? inputVector * GameMetrics.Global.MouseSensitivity
+                : inputVector * (GameMetrics.Global.GamepadSensitivity * Time.deltaTime);
 
             currentRotation.y += delta.x;
-            currentRotation.x += invertY ? delta.y : -delta.y;
+            currentRotation.x += GameMetrics.Global.InvertY ? delta.y : -delta.y;
             currentRotation.x = Mathf.Clamp(currentRotation.x, minPitch, maxPitch);
 
             orientation.eulerAngles = currentRotation;

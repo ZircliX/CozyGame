@@ -3,7 +3,8 @@
 namespace CozyGame.Gameplay.Progression
 {
     /// <summary>
-    /// Cache ce GameObject tant que l'élément associé (topping, machine...) n'est pas débloqué par la réputation,
+    /// Cache ce GameObject tant que l'élément associé (topping, machine, ingrédient...) n'est pas disponible
+    /// (<see cref="ReputationManager.IsAvailable"/> : un ingrédient l'est dès qu'une recette qui l'utilise est débloquée),
     /// et le fait apparaître au déblocage. Sans élément ou sans <see cref="ReputationManager"/>, l'objet reste visible.
     /// </summary>
     public class UnlockGate : MonoBehaviour
@@ -26,7 +27,7 @@ namespace CozyGame.Gameplay.Progression
                 return;
 
             reputation.Unlocked += OnUnlocked;
-            gameObject.SetActive(reputation.IsUnlocked(unlock));
+            gameObject.SetActive(reputation.IsAvailable(unlock));
         }
 
         private void OnDestroy()
@@ -37,7 +38,7 @@ namespace CozyGame.Gameplay.Progression
 
         private void OnUnlocked(UnlockableData item)
         {
-            if (item == unlock)
+            if (item != null && (item == unlock || item.Provides(unlock)))
                 gameObject.SetActive(true);
         }
     }

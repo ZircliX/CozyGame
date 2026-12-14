@@ -19,6 +19,16 @@ namespace CozyGame.Gameplay.UI
                 target.SetActive(visible);
         }
 
+        /// <summary>Comme <see cref="SetVisible"/>, et indique si l'état a changé.</summary>
+        public static bool SetVisibleChanged(GameObject target, bool visible)
+        {
+            if (target == null || target.activeSelf == visible)
+                return false;
+
+            target.SetActive(visible);
+            return true;
+        }
+
         /// <summary>Affiche la coche ou la croix d'un item de commande (objets « Result_Right » / « Result_Wrong », où qu'ils soient dans l'item).</summary>
         public static void SetResult(Transform item, bool? right)
         {

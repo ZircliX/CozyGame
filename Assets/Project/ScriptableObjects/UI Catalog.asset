@@ -47,24 +47,31 @@ MonoBehaviour:
   - <Topping>k__BackingField: {fileID: 11400000, guid: 739c3f4a487709748b09747f2f8a10f8, type: 2}
     <DisplayName>k__BackingField: Whipped Cream
     <OrderItem>k__BackingField: {fileID: 3552918596984057743, guid: 138b5bbac564c4744bcae0a3d6f67de7, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 1464046693025118903, guid: e2448b7bed141a641b16b213c645e3b0, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: 74e7360186e951148a62f92daa9d2e43, type: 2}
     <DisplayName>k__BackingField: Marshmallow
     <OrderItem>k__BackingField: {fileID: 5319164220706072151, guid: 741721e027a331b40a8465fe2baf449f, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 742512515053263463, guid: 1ad1ca3bdab28f34f8488b1935e09848, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: f4872834302f4fca9862f5bc6d0b4687, type: 2}
     <DisplayName>k__BackingField: Cinnamon
     <OrderItem>k__BackingField: {fileID: 6894500647467187415, guid: 4ac20044ac9630647a28857945a8de5d, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 6496691446250274169, guid: 8586a06f10d90c84d847ccd39b60039c, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: 4f4ddaa846c14051a8194ceabb76b578, type: 2}
     <DisplayName>k__BackingField: Chocolate Chips
     <OrderItem>k__BackingField: {fileID: 1031485824792991410, guid: 000ff7a2acef5d847a472e750d4cec01, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 4679190637940219891, guid: 27982974161688a46aff9ff0a64449c4, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: 917b3df44754434ca1760a790a0ec88a, type: 2}
     <DisplayName>k__BackingField: Orange Slices
     <OrderItem>k__BackingField: {fileID: 3081729869969514508, guid: b5d586a8287c963468fc6b4cd240c0ad, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 4050577802825627779, guid: db38e658b6432834281a10623fe97bdc, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: 66dec0a922f1437ca8a2d56e3b07281e, type: 2}
     <DisplayName>k__BackingField: Candy Cane
     <OrderItem>k__BackingField: {fileID: 8436699818710698332, guid: 72a54a8e4cb9a8147a0f1bb2ecf854f7, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 810903042138501067, guid: f214c35c0e3d05447b61ea4068483879, type: 3}
   - <Topping>k__BackingField: {fileID: 11400000, guid: c5b54fc60a1c4d56bbe2648a4c4e6049, type: 2}
     <DisplayName>k__BackingField: Star Candy
     <OrderItem>k__BackingField: {fileID: 650489547804125445, guid: 6fdea34925c023444aa6c0e8ec9c648e, type: 3}
+    <SmallIcon>k__BackingField: {fileID: 5172467518662818007, guid: f4ba638d8fed17b4c80d01d57a0ac999, type: 3}
   <Ingredients>k__BackingField:
   - <Ingredient>k__BackingField: {fileID: 11400000, guid: 4b7ddf805bd329b4691fadc15349969a, type: 2}
     <DisplayName>k__BackingField: Wine

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
 using CozyGame.Gameplay.Progression;
@@ -11,7 +12,7 @@ namespace CozyGame.Gameplay.Days
     /// Une journée au stand, de 18h à minuit :
     /// <list type="number">
     /// <item><b>Closed</b> : 18h, horloge arrêtée ; le joueur ouvre le stand avec le panneau (<see cref="OpenSign"/>).</item>
-    /// <item><b>Open</b> : l'horloge avance jusqu'à minuit en <see cref="dayDuration"/> secondes, les clients arrivent.</item>
+    /// <item><b>Open</b> : l'horloge avance jusqu'à minuit en <see cref="GameMetrics.DayDuration"/> secondes, les clients arrivent.</item>
     /// <item><b>Closing</b> : minuit passé, plus de nouveau client ; celui qui est présent attend d'être servi,
     /// et la journée se termine dès sa dernière boisson.</item>
     /// <item><b>Recap</b> : récapitulatif publié (<see cref="DayEnded"/>), avec les déblocages de la journée ;
@@ -35,12 +36,6 @@ namespace CozyGame.Gameplay.Days
         [Tooltip("Vide : celui du même GameObject.")]
         [SerializeField] private ReputationManager reputation;
 
-        [Tooltip("Durée réelle d'une journée, de l'ouverture à minuit, en secondes.")]
-        [SerializeField, Min(1f)] private float dayDuration = 300f;
-
-        [SerializeField, Range(0f, 24f)] private float startHour = 18f;
-        [SerializeField, Range(0f, 24f)] private float endHour = 24f;
-
         private float elapsed;
         private int reputationAtDayStart;
 
@@ -51,9 +46,11 @@ namespace CozyGame.Gameplay.Days
         public DayRecap LastRecap { get; private set; }
 
         /// <summary>Avancement de la journée, de 0 (ouverture) à 1 (minuit).</summary>
-        public float DayProgress => dayDuration > 0f ? Mathf.Clamp01(elapsed / dayDuration) : 1f;
+        public float DayProgress => Metrics.DayDuration > 0f ? Mathf.Clamp01(elapsed / Metrics.DayDuration) : 1f;
         /// <summary>Heure du jeu, de 18 à 24.</summary>
-        public float Hour => Mathf.Lerp(startHour, endHour, DayProgress);
+        public float Hour => Mathf.Lerp(Metrics.StartHour, Metrics.EndHour, DayProgress);
+
+        private static GameMetrics Metrics => GameMetrics.Global;
         /// <summary>Heure au format « HH:MM » (minuit = « 00:00 »).</summary>
         public string Clock
         {
@@ -65,6 +62,9 @@ namespace CozyGame.Gameplay.Days
         }
 
         public bool CanOpen => State == DayState.Closed;
+
+        /// <summary>Tant que c'est vrai, les boissons servies ne rapportent ni ne coûtent de réputation (jour du tutoriel).</summary>
+        public bool ReputationFrozen { get; set; }
 
         public event Action<DayState> StateChanged;
         public event Action<DayRecap> DayEnded;
@@ -120,6 +120,23 @@ namespace CozyGame.Gameplay.Days
                 customers.StartAccepting();
         }
 
+        /// <summary>
+        /// Termine le service avant minuit : plus de nouveau client, et la journée s'arrête dès que le client présent est servi
+        /// (tout de suite s'il n'y a personne). Ex : le tutoriel finit avec son unique client.
+        /// </summary>
+        public void CloseEarly()
+        {
+            if (State != DayState.Open)
+                return;
+
+            if (customers != null)
+                customers.StopAccepting();
+
+            SetState(DayState.Closing);
+            if (customers == null || customers.Current == null)
+                EndDay();
+        }
+
         /// <summary>« OK » sur le récap : journée suivante, 18h, stand fermé.</summary>
         public void ConfirmRecap()
         {
@@ -140,10 +157,10 @@ namespace CozyGame.Gameplay.Days
                 return;
 
             elapsed += Time.deltaTime;
-            if (elapsed < dayDuration)
+            if (elapsed < Metrics.DayDuration)
                 return;
 
-            elapsed = dayDuration;
+            elapsed = Metrics.DayDuration;
             if (customers != null)
                 customers.StopAccepting();
 
@@ -155,7 +172,7 @@ namespace CozyGame.Gameplay.Days
         private void OnDrinkServed(Customer customer, DrinkResult result)
         {
             Stats.RecordDrink(result);
-            if (reputation != null && result != null)
+            if (reputation != null && result != null && !ReputationFrozen)
                 reputation.AddReputation(result.Score);
         }
 
@@ -163,6 +180,24 @@ namespace CozyGame.Gameplay.Days
         private void OnOrderCompleted(Customer customer)
         {
             Stats.RecordCustomerServed();
+
+            if (State == DayState.Closing)
+                _ = EndDayAfterLastCustomerAsync();
+        }
+
+        // Un temps pour voir le client repartir avant que le stand ferme.
+        private async Awaitable EndDayAfterLastCustomerAsync()
+        {
+            try
+            {
+                float delay = Metrics.CloseDelayAfterLastCustomer;
+                if (delay > 0f)
+                    await Awaitable.WaitForSecondsAsync(delay, destroyCancellationToken);
+            }
+            catch (OperationCanceledException)
+            {
+                return;
+            }
 
             if (State == DayState.Closing)
                 EndDay();

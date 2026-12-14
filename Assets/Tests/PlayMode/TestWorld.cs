@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Reflection;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -22,14 +23,20 @@ namespace CozyGame.Tests.PlayMode
     {
         private static readonly HashSet<GameObject> PreexistingRoots = new();
 
-        /// <summary>À appeler dans [SetUp] : mémorise ce qui existe déjà (le lanceur de tests).</summary>
+        private static GameMetrics originalMetrics;
+
+        /// <summary>Copie des <see cref="GameMetrics"/> installée pour le test en cours (l'asset n'est jamais modifié).</summary>
+        public static GameMetrics Metrics { get; private set; }
+
+        /// <summary>À appeler dans [SetUp] : mémorise ce qui existe déjà (le lanceur de tests) et installe une copie des metrics.</summary>
         public static void Begin()
         {
             PreexistingRoots.Clear();
             PreexistingRoots.UnionWith(SceneManager.GetActiveScene().GetRootGameObjects());
+            BeginMetrics();
         }
 
-        /// <summary>À appeler dans [TearDown] : détruit tout ce que le test a créé, immédiatement.</summary>
+        /// <summary>À appeler dans [TearDown] : détruit tout ce que le test a créé, immédiatement, et rend les metrics d'origine.</summary>
         public static void End()
         {
             foreach (GameObject root in SceneManager.GetActiveScene().GetRootGameObjects())
@@ -37,7 +44,36 @@ namespace CozyGame.Tests.PlayMode
                 if (!PreexistingRoots.Contains(root))
                     Object.DestroyImmediate(root);
             }
+
+            EndMetrics();
         }
+
+        /// <summary>Remplace <see cref="GameMetrics.Global"/> par une copie modifiable par le test.</summary>
+        public static void BeginMetrics()
+        {
+            EndMetrics();
+            originalMetrics = GameController.GameMetrics != null ? GameController.GameMetrics : Resources.Load<GameMetrics>("GameMetrics");
+            Metrics = Object.Instantiate(originalMetrics);
+            InstallMetrics(Metrics);
+        }
+
+        /// <summary>Rend les metrics d'origine.</summary>
+        public static void EndMetrics()
+        {
+            if (Metrics == null)
+                return;
+
+            InstallMetrics(originalMetrics);
+            Object.DestroyImmediate(Metrics);
+            Metrics = null;
+        }
+
+        /// <summary>Change un paramètre de la copie des metrics, par le nom de sa propriété (<c>nameof(GameMetrics.DayDuration)</c>).</summary>
+        public static void SetMetric(string property, object value) => SetField(Metrics, $"<{property}>k__BackingField", value);
+
+        private static void InstallMetrics(GameMetrics metrics) =>
+            typeof(GameController).GetField("<GameMetrics>k__BackingField", BindingFlags.Static | BindingFlags.NonPublic)!
+                .SetValue(null, metrics);
 
         /// <summary>Attend (frame par frame) que la condition soit vraie ; échoue le test au-delà du délai.</summary>
         public static IEnumerator WaitFor(Func<bool> condition, float timeout = 5f, string message = null)

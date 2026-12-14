@@ -14,7 +14,7 @@ namespace CozyGame.Gameplay.Cooking
     /// <item><b>Ready</b> : clic avec une tasse vide en main → la tasse est remplie et la machine redevient vide.</item>
     /// </list>
     /// </summary>
-    public class Machine : MonoBehaviour, IInteractable, IInteractionPrompt
+    public class Machine : MonoBehaviour, IInteractable, IInteractionPrompt, IInteractionHint
     {
         public enum MachineState
         {
@@ -54,6 +54,21 @@ namespace CozyGame.Gameplay.Cooking
             _ when data != null && data.BuiltInIngredient != null => "Heat",
             _ => "Pour",
         };
+
+        /// <summary>Ce qui manque pour utiliser la machine quand on ne peut pas agir dessus (affiché sous le viseur).</summary>
+        public virtual string GetHint(PlayerInteraction interactor)
+        {
+            if (data == null || CanInteract(interactor))
+                return null;
+
+            return State switch
+            {
+                MachineState.Working => "Heating...",
+                MachineState.Ready => "Bring an empty cup",
+                _ when data.BuiltInIngredient == null => "Bring a bottle",
+                _ => null,
+            };
+        }
 
         public void Interact(PlayerInteraction interactor)
         {

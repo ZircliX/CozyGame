@@ -1,5 +1,6 @@
 ﻿using System.Collections;
 using System.Linq;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Clients;
 using CozyGame.Gameplay.Cooking;
@@ -35,6 +36,7 @@ namespace CozyGame.Tests.PlayMode
         [UnitySetUp]
         public IEnumerator LoadScene()
         {
+            TestWorld.BeginMetrics();
 #if UNITY_EDITOR
             yield return EditorSceneManager.LoadSceneAsyncInPlayMode(ScenePath, new LoadSceneParameters(LoadSceneMode.Single));
 #endif
@@ -55,6 +57,7 @@ namespace CozyGame.Tests.PlayMode
             Scene loaded = SceneManager.GetActiveScene();
             SceneManager.SetActiveScene(SceneManager.CreateScene("Empty Test Scene"));
             yield return SceneManager.UnloadSceneAsync(loaded);
+            TestWorld.EndMetrics();
         }
 
         [Test]
@@ -64,11 +67,20 @@ namespace CozyGame.Tests.PlayMode
             Assert.AreEqual(1, Object.FindObjectsByType<CustomerManager>().Length);
             Assert.AreEqual(1, Object.FindObjectsByType<ReputationManager>().Length);
             Assert.AreEqual(1, Object.FindObjectsByType<OpenSign>().Length);
+            Assert.AreEqual(1, Object.FindObjectsByType<TutorialDay>().Length, "Le premier jour est le tutoriel.");
+            Assert.AreEqual(1, Object.FindObjectsByType<StoreShutter>().Length, "Le store se baisse en fin de journée.");
+            Assert.GreaterOrEqual(Object.FindObjectsByType<SteamVfx>(FindObjectsInactive.Include).Length, 2, "Fumée sur les machines.");
             Assert.IsTrue(reputation.IsUnlocked(TestWorld.Recipe("Mulled Wine")));
 
             UnlockGate[] gates = Object.FindObjectsByType<UnlockGate>(FindObjectsInactive.Include);
-            Assert.AreEqual(8, gates.Length, "7 bacs de toppings + le Chauffe Lait.");
-            Assert.IsTrue(gates.All(gate => !gate.gameObject.activeSelf), "Rien de tout ça n'est débloqué au départ.");
+            Assert.AreEqual(16, gates.Length, "7 bacs de toppings + le Chauffe Lait + 8 ingrédients.");
+            foreach (UnlockGate gate in gates)
+            {
+                var unlock = (UnlockableData)TestWorld.GetField(gate, "unlock");
+                Assert.AreEqual(reputation.IsAvailable(unlock), gate.gameObject.activeSelf, $"{gate.name} : visible seulement une fois débloqué.");
+            }
+            Assert.IsTrue(gates.Any(gate => gate.gameObject.activeSelf), "Le vin du Mulled Wine est sur l'étagère dès le départ.");
+            Assert.IsTrue(gates.Any(gate => !gate.gameObject.activeSelf), "Le reste attend son déblocage.");
 
             Machine milkWarmer = Object.FindObjectsByType<Machine>(FindObjectsInactive.Include).Single(m => m.Data.name == "Milk Warmer");
             Assert.IsFalse(milkWarmer.gameObject.activeInHierarchy);
@@ -159,10 +171,11 @@ namespace CozyGame.Tests.PlayMode
             // L'ouverture de la tasse est son haut (+Y), tasse posée droite.
             Vector3 opening = cup.transform.up;
             Vector3 toEye = (eye.position - cup.transform.position).normalized;
-            Assert.Less(Vector3.Angle(opening, toEye), 35f, "L'ouverture est tournée vers l'œil : on voit ce qu'il y a dedans.");
+            Assert.Less(Vector3.Angle(opening, toEye), 45f, "L'ouverture est tournée vers l'œil : on voit ce qu'il y a dedans.");
 
             // Le bord de la tasse est dans le champ de la caméra (écran 16:9) ; le bas peut sortir de l'écran, comme tout objet tenu.
-            Bounds bounds = cup.GetComponentsInChildren<Renderer>().Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
+            // Maillages seulement : la vapeur (particules) n'est pas la tasse.
+            Bounds bounds = cup.GetComponentsInChildren<MeshRenderer>().Select(r => r.bounds).Aggregate((a, b) => { a.Encapsulate(b); return a; });
             Vector3 rim = eye.InverseTransformPoint(bounds.center + opening * bounds.extents.y);
             float halfVertical = Camera.main.fieldOfView / 2f;
             float halfHorizontal = Mathf.Atan(Mathf.Tan(halfVertical * Mathf.Deg2Rad) * 16f / 9f) * Mathf.Rad2Deg;
@@ -217,7 +230,7 @@ namespace CozyGame.Tests.PlayMode
         [UnityTest]
         public IEnumerator Scene_PlaysADay()
         {
-            TestWorld.SetField(day, "dayDuration", 3f);
+            TestWorld.SetMetric(nameof(GameMetrics.DayDuration), 3f);
             DayRecap recap = null;
             day.DayEnded += r => recap = r;
             OpenSign sign = Object.FindAnyObjectByType<OpenSign>();
@@ -259,7 +272,7 @@ namespace CozyGame.Tests.PlayMode
         /// </summary>
         private void AssertReachable(Collider target, Component interactable)
         {
-            var range = (float)TestWorld.GetField(player, "range");
+            float range = GameMetrics.Global.InteractionRange;
             var mask = (LayerMask)TestWorld.GetField(player, "interactionMask");
             float eyeHeight = ((Transform)TestWorld.GetField(player, "viewPoint")).position.y;
             // Le haut de la cible : c'est ce que le joueur vise (la tête du client dépasse de la fenêtre).

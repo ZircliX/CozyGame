@@ -1,4 +1,4 @@
-using CozyGame.Gameplay.Character;
+﻿using CozyGame.Gameplay.Character;
 
 namespace CozyGame.Gameplay.Interaction
 {
@@ -8,5 +8,8 @@ namespace CozyGame.Gameplay.Interaction
         bool CanHoldInteract(PlayerInteraction interactor);
 
         void HoldInteract(PlayerInteraction interactor);
+
+        /// <summary>Action affichée sous le viseur (« Remove the toppings »), lue quand <see cref="CanHoldInteract"/> est vrai.</summary>
+        string GetHoldPrompt(PlayerInteraction interactor);
     }
 }

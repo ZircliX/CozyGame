@@ -14,3 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: CozyGame.Core::CozyGame.Core.GameMetrics
   <MenuScene>k__BackingField: Menu
   <GameScene>k__BackingField: Gameplay
+  <DayDuration>k__BackingField: 300
+  <StartHour>k__BackingField: 18
+  <EndHour>k__BackingField: 24
+  <CloseDelayAfterLastCustomer>k__BackingField: 1
+  <TutorialDay>k__BackingField: 1
+  <FirstCustomerDelay>k__BackingField: 1
+  <DelayBetweenCustomers>k__BackingField: 0.5
+  <CustomerMoveSpeed>k__BackingField: 3.5
+  <TwoDrinksChance>k__BackingField: 0.3
+  <MinToppingsPerDrink>k__BackingField: 0
+  <MaxToppingsPerDrink>k__BackingField: 2
+  <PlayerMoveSpeed>k__BackingField: 2.5
+  <InteractionRange>k__BackingField: 2.5
+  <HoldDuration>k__BackingField: 0.8
+  <MouseSensitivity>k__BackingField: 0.05
+  <GamepadSensitivity>k__BackingField: 180
+  <InvertY>k__BackingField: 0
+  <CupMaxIngredients>k__BackingField: 4
+  <CupMaxToppings>k__BackingField: 3
+  <DebugShortcuts>k__BackingField: 1

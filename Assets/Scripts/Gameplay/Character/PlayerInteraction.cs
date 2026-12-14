@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -8,22 +9,21 @@ namespace CozyGame.Gameplay.Character
 {
     /// <summary>
     /// Clic gauche (Interact) : interagit avec ce qui est visé.
-    /// Clic droit (Release) : lâche l'objet tenu ; maintenu sur une cible, déclenche son action longue.
+    /// Clic droit (Release) maintenu : lâche l'objet tenu ; mains vides, déclenche l'action longue de la cible visée
+    /// (vider les toppings d'une tasse). Un simple clic droit ne fait rien. <see cref="HoldProgress"/> alimente la jauge.
     /// </summary>
     [RequireComponent(typeof(Hands))]
     public class PlayerInteraction : MonoBehaviour
     {
         [Tooltip("Origine et direction du rayon d'interaction (la caméra).")]
         [SerializeField] private Transform viewPoint;
-        [SerializeField, Min(0f)] private float range = 2.5f;
         [SerializeField] private LayerMask interactionMask = ~0;
-        [Tooltip("Durée du maintien du clic droit pour une action longue (vider les toppings d'une tasse).")]
-        [SerializeField, Min(0f)] private float holdDuration = 0.8f;
 
         private readonly List<IInteractable> candidates = new();
         private bool isReleasePressed;
         private bool holdDone;
-        private IHoldInteractable holdTarget;
+        // L'objet tenu (à lâcher) ou l'IHoldInteractable visé.
+        private object holdTarget;
         private float holdTime;
 
         public Hands Hands { get; private set; }
@@ -31,8 +31,10 @@ namespace CozyGame.Gameplay.Character
         /// <summary>Point touché par le dernier <see cref="TryGetTarget"/> (ex : où poser sur un plateau).</summary>
         public Vector3 AimPoint { get; private set; }
 
-        /// <summary>0 → 1 pendant le maintien du clic droit sur une cible valide (pour une jauge UI).</summary>
-        public float HoldProgress => holdTarget != null && holdDuration > 0f ? holdTime / holdDuration : 0f;
+        /// <summary>0 → 1 pendant le maintien du clic droit, quand il mène à une action (jauge autour du viseur).</summary>
+        public float HoldProgress => holdTarget != null && HoldDuration > 0f ? holdTime / HoldDuration : 0f;
+
+        private static float HoldDuration => GameMetrics.Global.HoldDuration;
 
         /// <summary>
         /// Le joueur agit en jeu (clic sur une cible, objet lâché, action longue), juste avant que l'action ait lieu :
@@ -73,27 +75,30 @@ namespace CozyGame.Gameplay.Character
 
         public void OnRelease(InputAction.CallbackContext context)
         {
-            if (!isActiveAndEnabled)
-            {
-                isReleasePressed = false;
-                return;
-            }
-
             if (context.performed)
-            {
-                isReleasePressed = true;
-                holdDone = false;
-                if (Hands.IsHolding)
-                {
-                    ActionStarted?.Invoke(this);
-                    Hands.Release();
-                }
-            }
+                PressRelease();
             else if (context.canceled)
-            {
-                isReleasePressed = false;
-            }
+                EndRelease();
         }
+
+        /// <summary>Clic droit enfoncé : le maintien commence. Ignoré si le joueur est figé.</summary>
+        public void PressRelease()
+        {
+            if (!isActiveAndEnabled)
+                return;
+
+            isReleasePressed = true;
+            holdDone = false;
+        }
+
+        /// <summary>Clic droit relâché : le maintien en cours est abandonné.</summary>
+        public void EndRelease()
+        {
+            isReleasePressed = false;
+            ResetHold();
+        }
+
+        private void OnDisable() => EndRelease();
 
         /// <summary>L'interactable visé qui accepte l'interaction maintenant. Public pour une future surbrillance / UI de prompt.</summary>
         public bool TryGetTarget(out IInteractable target)
@@ -135,16 +140,10 @@ namespace CozyGame.Gameplay.Character
 
         private void UpdateHold()
         {
-            IHoldInteractable target = null;
-            if (Raycast(out RaycastHit hit))
-            {
-                target = hit.collider.GetComponentInParent<IHoldInteractable>();
-                if (target != null && !target.CanHoldInteract(this))
-                    target = null;
-            }
+            object target = Hands.IsHolding ? Hands.Held : AimedHoldTarget();
 
             // Changer de cible (ou regarder ailleurs) recommence le maintien.
-            if (target != holdTarget)
+            if (!ReferenceEquals(target, holdTarget))
             {
                 holdTarget = target;
                 holdTime = 0f;
@@ -154,14 +153,46 @@ namespace CozyGame.Gameplay.Character
                 return;
 
             holdTime += Time.deltaTime;
-            if (holdTime < holdDuration)
+            if (holdTime < HoldDuration)
                 return;
 
-            IHoldInteractable completed = holdTarget;
+            object completed = holdTarget;
             holdDone = true;
             ResetHold();
             ActionStarted?.Invoke(this);
-            completed.HoldInteract(this);
+            if (completed is IHoldInteractable holdInteractable)
+                holdInteractable.HoldInteract(this);
+            else
+                Hands.Release();
+        }
+
+        /// <summary>
+        /// Ce que ferait un clic droit maintenu maintenant : lâcher l'objet tenu (« Throw away the cup ») ou, mains vides,
+        /// l'action longue de la cible visée (« Remove the toppings »). Null s'il ne ferait rien.
+        /// </summary>
+        public string GetHoldPrompt()
+        {
+            if (Hands.IsHolding)
+                return Hands.Held.ReleasePrompt;
+
+            IHoldInteractable target = AimedHoldTarget();
+            return target?.GetHoldPrompt(this);
+        }
+
+        private IHoldInteractable AimedHoldTarget()
+        {
+            if (!Raycast(out RaycastHit hit))
+                return null;
+
+            var target = hit.collider.GetComponentInParent<IHoldInteractable>();
+            return target != null && target.CanHoldInteract(this) ? target : null;
+        }
+
+        /// <summary>Un composant ou une interface de l'objet visé (ou de l'un de ses parents), qu'on puisse agir dessus ou non.</summary>
+        public bool TryGetAimedInterface<T>(out T found) where T : class
+        {
+            found = Raycast(out RaycastHit hit) ? hit.collider.GetComponentInParent<T>() : null;
+            return found != null;
         }
 
         private void ResetHold()
@@ -172,6 +203,6 @@ namespace CozyGame.Gameplay.Character
 
         // Triggers inclus : un ItemSlot peut n'avoir qu'un collider trigger.
         private bool Raycast(out RaycastHit hit) =>
-            Physics.Raycast(viewPoint.position, viewPoint.forward, out hit, range, interactionMask, QueryTriggerInteraction.Collide);
+            Physics.Raycast(viewPoint.position, viewPoint.forward, out hit, GameMetrics.Global.InteractionRange, interactionMask, QueryTriggerInteraction.Collide);
     }
 }

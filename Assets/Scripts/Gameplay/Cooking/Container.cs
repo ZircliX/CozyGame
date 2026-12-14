@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using CozyGame.Core;
 using CozyGame.Gameplay.Character;
 using CozyGame.Gameplay.Interaction;
 using UnityEngine;
@@ -17,10 +18,8 @@ namespace CozyGame.Gameplay.Cooking
     /// </list>
     /// </summary>
     [RequireComponent(typeof(Carryable))]
-    public class Container : MonoBehaviour, IInteractable, IHoldInteractable, IInteractionPrompt
+    public class Container : MonoBehaviour, IInteractable, IHoldInteractable, IInteractionPrompt, ICarryName
     {
-        [SerializeField, Min(1)] private int maxIngredients = 4;
-        [SerializeField, Min(0)] private int maxToppings = 3;
 
         [Tooltip("Contenu de départ : pratique pour tester ou pour un récipient pré-rempli.")]
         [SerializeField] private List<IngredientData> ingredients = new();
@@ -70,14 +69,18 @@ namespace CozyGame.Gameplay.Cooking
 
         public void HoldInteract(PlayerInteraction interactor) => ClearToppings();
 
+        public string GetHoldPrompt(PlayerInteraction interactor) => "Remove the toppings";
+
+        public string CarryName => "cup";
+
         public bool CanAdd(IngredientData item)
         {
             if (item == null)
                 return false;
 
             return item is ToppingData
-                ? toppings.Count < maxToppings
-                : ingredients.Count < maxIngredients;
+                ? toppings.Count < GameMetrics.Global.CupMaxToppings
+                : ingredients.Count < GameMetrics.Global.CupMaxIngredients;
         }
 
         public bool TryAdd(IngredientData item)

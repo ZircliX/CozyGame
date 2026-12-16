@@ -4,6 +4,7 @@
     "references": [
         "CozyGame.Core",
         "CozyGame.Gameplay",
+        "CozyGame.Editor",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner",
         "BroAudio"

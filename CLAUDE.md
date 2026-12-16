@@ -30,20 +30,21 @@ Scènes de build (`ProjectSettings/EditorBuildSettings.asset`) : `Assets/Scenes/
 ### Assemblies (`Assets/Scripts`)
 - `CozyGame.Core` : sans dépendance. `GameController` (statique) charge `Resources/GameMetrics.asset` avant le chargement de scène ; `GameMetrics.Global` y donne accès (noms des scènes Menu/Game).
 - `CozyGame.Gameplay` : référence Core, Input System, Helteix.Singletons, Helteix.Tools. Tout le gameplay.
-- `CozyGame.Editor` : outils d'éditeur (vide pour l'instant).
+- `CozyGame.Editor` : outils d'éditeur. `CupDebrisBuilder` (menu `CozyGame/Rebuild Cup Debris`) découpe le modèle de la tasse en morceaux ; à relancer si ce modèle change.
 - `ZTools.*` : bibliothèque interne réutilisable (Logger, ObjectiveSystem, RewardSystem + samples), indépendante du jeu.
 - `Assets/Externals`, `Assets/Plugins` : tiers (vTabs/vHierarchy/vFolders/vInspector, DOTween). Ne pas modifier.
 
 ### Système d'interaction (`Gameplay/Interaction`, `Gameplay/Character`)
 - `PlayerInteraction` lance un rayon depuis la caméra. Clic gauche → `IInteractable.Interact` sur la cible ; clic droit → lâche l'objet tenu, ou, maintenu sur une cible, `IHoldInteractable.HoldInteract`. `CanInteract` sert à la fois de garde et pour l'UI. `AimPoint` donne le point visé.
 - `Carryable` : tout objet transportable. Pas de physique libre : il est toujours tenu par un `ICarryHolder` (`Hands` ou `ItemSlot`), ou retourne seul à sa position d'origine quand il est lâché/utilisé. Créé par une `ItemSource` (`Carryable.Spawn`), il est détruit au lieu de revenir. Le `Carryable` notifie son détenteur via `ICarryHolder.OnItemRemoved` (dans `Detach`), ce qui garde les deux côtés synchronisés : passer par `AttachTo`/`Release`, ne jamais reparenter un Carryable à la main.
+- Seule exception, définitive : une tasse tirée de la pile et jetée (clic droit maintenu) est lancée par `Throwable`. Son vol est calculé (SphereCast à chaque frame, il ignore les triggers et le joueur) ; à l'impact elle laisse ses `Debris` (Rigidbody, couche `Ignore Raycast`), qui s'effacent en fondu.
 - Les colliders d'un objet tenu sont désactivés (le rayon ne le touche pas) ; un `ItemSlot` plein désactive son propre collider pour que les objets posés restent visables.
 - Les comportements sont des composants séparés sur le même GameObject : `Carryable` gère le transport, `Ingredient`/`Container` le contenu (`[RequireComponent(typeof(Carryable))]`). Pour lire ce que tient le joueur : `Hands.TryGetHeld(out T)`.
 - Orientation en main : `Hands` tourne l'objet vers l'œil (le point de prise est décalé à droite de la caméra), puis applique `Carryable.heldRotation`, un décalage propre au modèle (-90° en Y pour les bouteilles, dont l'étiquette est modélisée sur le côté).
 
 ### Cuisine (`Gameplay/Cooking`)
 - Données en ScriptableObjects (menu `CozyGame/...`), rangées dans `Assets/Resources/Cooking/{Ingredients,Toppings,Machines,Recipes}` : `IngredientData` (bouteille/base), sous-types `ToppingData` et `CupAdditionData` (poudre, œuf, sucre, épices), `MachineData`, `RecipeData`. Les propriétés utilisent `[field: SerializeField] ... { get; private set; }`.
-- Flux : bouteille (`Ingredient`) versée dans une `Machine`, ou simple clic si la machine a un `MachineData.BuiltInIngredient` (le Chauffe Lait fournit son lait, il n'y a pas de bouteille de lait) → `Working` pendant `MachineData.WorkDuration` (via `Awaitable`, annulé par `destroyCancellationToken`) → `Ready` → tasse vide en main remplie. Ensuite, dans la tasse posée (`Container`) : ajouts (`CupAdditionData`, seulement si déjà remplie) et toppings. Une tasse lâchée est vidée.
+- Flux : bouteille (`Ingredient`) versée dans une `Machine`, ou simple clic si la machine a un `MachineData.BuiltInIngredient` (le Chauffe Lait fournit son lait, il n'y a pas de bouteille de lait) → `Working` pendant `MachineData.WorkDuration` (via `Awaitable`, annulé par `destroyCancellationToken`) → `Ready` → tasse vide en main remplie. Ensuite, dans la tasse posée (`Container`) : ajouts (`CupAdditionData`, seulement si déjà remplie) et toppings. Une tasse jetée garde son contenu jusqu'au bris ; une tasse de la scène lâchée retourne à sa place, vidée.
 - `CoffeeMachine` étend `Machine` (surcharger `CanInteract` pour les règles spécifiques). `ContainerVisual` réagit à `Container.ContentChanged` ; `CookingDebugHUD` affiche l'état pour le debug.
 - Le code asynchrone utilise `Awaitable` (Unity 6), pas de coroutines.
 

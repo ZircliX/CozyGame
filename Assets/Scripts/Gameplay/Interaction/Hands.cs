@@ -69,11 +69,21 @@ namespace CozyGame.Gameplay.Interaction
             return true;
         }
 
-        /// <summary>Lâche l'objet tenu : il retourne à sa place, ou disparaît s'il vient d'une source.</summary>
+        /// <summary>
+        /// Lâche l'objet tenu : il retourne à sa place, ou disparaît s'il vient d'une source. Une tasse est alors lancée
+        /// dans la direction du regard (<see cref="Throwable"/>), et son son joue quand elle se brise.
+        /// </summary>
         public void Release()
         {
             if (!IsHolding)
                 return;
+
+            if (Held.DisappearsOnRelease && holdPoint != null && Held.TryGetComponent(out Throwable throwable))
+            {
+                // L'œil est le parent du point de prise.
+                throwable.Throw(holdPoint.parent != null ? holdPoint.parent : holdPoint, transform);
+                return;
+            }
 
             // Avant de lâcher : une tasse lâchée est vidée.
             GameAudio.Play(GameAudio.Sounds.ReleaseSound(Held));

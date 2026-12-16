@@ -87,7 +87,7 @@ namespace CozyGame.Gameplay.Audio
         [field: SerializeField] public SoundID ToppingAdd { get; private set; }
         [field: Tooltip("Sons de dépôt propres à certains toppings.")]
         [field: SerializeField] public ToppingSound[] ToppingAddOverrides { get; private set; } = Array.Empty<ToppingSound>();
-        [field: Tooltip("Boisson jetée (tasse non vide lâchée).")]
+        [field: Tooltip("Tasse jetée qui se brise, vide ou pleine (ou boisson vidée d'une tasse qui retourne à sa place).")]
         [field: SerializeField] public SoundID DrinkDiscard { get; private set; }
 
         /// <summary>Le son de prise d'un objet : tasse, topping ou ajout, ou bouteille. Invalide pour le reste.</summary>
@@ -115,6 +115,10 @@ namespace CozyGame.Gameplay.Audio
 
             return SoundID.Invalid;
         }
+
+        /// <summary>Le son d'un objet lancé qui se brise : la tasse, vide ou pleine. Invalide pour le reste.</summary>
+        public SoundID BreakSound(Carryable item) =>
+            item != null && item.TryGetComponent(out Container _) ? DrinkDiscard : SoundID.Invalid;
 
         /// <summary>Le son d'un objet posé sur un emplacement : la tasse. Invalide pour le reste.</summary>
         public SoundID PlaceSound(Carryable item) =>

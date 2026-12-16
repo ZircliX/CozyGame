@@ -261,6 +261,7 @@ GameObject:
   - component: {fileID: 5589198520406215608}
   - component: {fileID: 1658967624999027137}
   - component: {fileID: 2754097771065205856}
+  - component: {fileID: 5850452031143131059}
   m_Layer: 0
   m_Name: Tasse
   m_TagString: Untagged
@@ -358,6 +359,26 @@ MonoBehaviour:
   - {fileID: 2862805113238946213}
   minToppingSize: 0.1
   minToppingEmergence: 0.015
+--- !u!114 &5850452031143131059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8820902330905948297}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de2ddad5e0f684c49bf6a7763526670f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: CozyGame.Gameplay::CozyGame.Gameplay.Interaction.Throwable
+  speed: 10
+  lift: 1.5
+  aimDistance: 3
+  spin: 540
+  maxFlightTime: 4
+  center: {x: 0, y: 0.13768783, z: 0}
+  radius: 0.13484511
+  debrisPrefab: {fileID: 2535806684715535882, guid: 387059ffabdcda741ac1cf0f217f67d3, type: 3}
 --- !u!1001 &3117708433381845451
 PrefabInstance:
   m_ObjectHideFlags: 0

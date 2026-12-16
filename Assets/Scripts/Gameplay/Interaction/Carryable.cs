@@ -7,7 +7,7 @@ namespace CozyGame.Gameplay.Interaction
     /// <summary>
     /// Objet que le joueur peut prendre en main et poser dans un <see cref="ItemSlot"/>. Pas de physique libre :
     /// lâché (clic droit) ou utilisé, il retourne seul à son emplacement d'origine,
-    /// ou disparaît s'il a été créé par une <see cref="ItemSource"/>.
+    /// ou disparaît s'il a été créé par une <see cref="ItemSource"/> (lancé d'abord s'il est <see cref="Throwable"/>).
     /// </summary>
     public class Carryable : MonoBehaviour, IInteractable, IInteractionPrompt
     {
@@ -32,6 +32,8 @@ namespace CozyGame.Gameplay.Interaction
         public bool IsHeld => Holder is Hands;
         public ItemSlot Slot => Holder as ItemSlot;
         public bool IsReturning { get; private set; }
+        /// <summary>Créé par une source : lâché, il disparaît au lieu de retourner à sa place.</summary>
+        public bool DisappearsOnRelease => despawnOnRelease;
         /// <summary>Orientation de l'objet en main, par rapport au point de prise (voir <see cref="heldRotation"/>).</summary>
         public Quaternion HeldRotation => Quaternion.Euler(heldRotation);
         /// <summary>Position de l'objet en main, par rapport au point de prise (voir <see cref="heldPosition"/>).</summary>
@@ -97,6 +99,17 @@ namespace CozyGame.Gameplay.Interaction
                 Destroy(gameObject);
             else
                 _ = ReturnHomeAsync();
+        }
+
+        /// <summary>
+        /// Appelé par <see cref="Throwable"/> : quitte son détenteur sans repartir ni disparaître, contenu compris
+        /// (<see cref="Released"/> n'est pas appelé). Sans collider : il n'est plus visable.
+        /// </summary>
+        internal void LetGo()
+        {
+            Detach();
+            transform.SetParent(null, true);
+            SetColliders(false);
         }
 
         /// <summary>Appelé par <see cref="Hands"/> et <see cref="ItemSlot"/> : accroche l'objet à son nouveau détenteur.</summary>

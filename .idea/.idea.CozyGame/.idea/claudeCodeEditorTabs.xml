@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project version="4">
   <component name="ClaudeCodeEditorTabs">
-    <option name="activeSessionId" value="59429811-af05-4d2b-9591-1b67d61440db" />
+    <option name="activeSessionId" value="1a64046d-8631-4c34-af9e-b40797b77b94" />
     <option name="openSessionIds">
       <list>
         <option value="23274678-6bb6-4f1e-8335-a79c9e84bb8b" />
         <option value="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" />
-        <option value="59429811-af05-4d2b-9591-1b67d61440db" />
+        <option value="1a64046d-8631-4c34-af9e-b40797b77b94" />
       </list>
     </option>
     <option name="sessionPaths">
       <map>
+        <entry key="1a64046d-8631-4c34-af9e-b40797b77b94" value="/sessions/ce8207a1-fe8e-4b85-ae8e-8b4e87bea41d" />
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="/sessions/113a53aa-7709-4906-95d3-6d3101cd2619" />
-        <entry key="59429811-af05-4d2b-9591-1b67d61440db" value="/sessions/new" />
         <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="/sessions/66fff30c-ee0d-4318-b233-803b41d2d108" />
       </map>
     </option>
     <option name="sessionTitles">
       <map>
+        <entry key="1a64046d-8631-4c34-af9e-b40797b77b94" value="Son de tasse vide et casse" />
         <entry key="23274678-6bb6-4f1e-8335-a79c9e84bb8b" value="Container.cs et système de cuisine" />
-        <entry key="59429811-af05-4d2b-9591-1b67d61440db" value="Claude Code" />
         <entry key="ddf8c3d6-dc1d-4ba2-9736-59cc47e66d52" value="Accès au tableau Miro" />
       </map>
     </option>

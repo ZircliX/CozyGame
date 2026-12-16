@@ -285,5 +285,116 @@ namespace CozyGame.Tests.PlayMode
             Assert.IsTrue(info.collider.transform.IsChildOf(interactable.transform),
                 $"Le rayon vers {interactable.name} touche d'abord {info.collider.name}.");
         }
+
+        // ---------- Tasse jetée ----------
+
+        // Tire une tasse de la pile, la jette dans cette direction et rend l'endroit où elle se brise (null si elle se perd).
+        private IEnumerator ThrowACup(Vector3 direction, System.Action<Vector3?> landed)
+        {
+            ItemSource pile = Object.FindObjectsByType<ItemSource>().Single(source => source.name == "Pile de tasses");
+            pile.Interact(player);
+            Assert.IsTrue(player.Hands.TryGetHeld(out Throwable cup), "La tasse de la pile se lance.");
+            Vector3? position = null;
+            cup.Broke += broken => position = broken.transform.position;
+
+            // La caméra reprend sa rotation à la frame suivante : on vise et on lâche dans la même.
+            Transform eye = ((Transform)TestWorld.GetField(player.Hands, "holdPoint")).parent;
+            eye.rotation = Quaternion.LookRotation(direction);
+            player.Hands.Release();
+            yield return TestWorld.WaitFor(() => cup == null, 6f, "La tasse finit par disparaître.");
+            landed(position);
+        }
+
+        // Du sol au-dessous du plafond, entre les murs.
+        private static Bounds StandBounds()
+        {
+            Transform structure = GameObject.Find("Structure").transform;
+            Bounds stand = structure.Find("Walls").GetComponent<Renderer>().bounds;
+            stand.max = new Vector3(stand.max.x, structure.Find("Roof").GetComponent<Renderer>().bounds.min.y, stand.max.z);
+            return stand;
+        }
+
+        [UnityTest]
+        public IEnumerator ThrownCup_BreaksInsideTheStand()
+        {
+            Bounds stand = StandBounds();
+            var directions = new (string name, Vector3 direction)[]
+            {
+                ("sol", new Vector3(0f, -1f, -0.3f)),
+                ("mur du fond", Vector3.back),
+                ("mur de gauche", Vector3.left),
+                ("mur de droite", Vector3.right),
+                ("comptoir", new Vector3(0f, -0.6f, 1f)),
+                ("plafond", new Vector3(0.1f, 1f, 0f)),
+                ("plafond, de biais", new Vector3(-0.6f, 1f, -0.4f)),
+            };
+
+            foreach ((string name, Vector3 direction) in directions)
+            {
+                Vector3? landed = null;
+                yield return ThrowACup(direction, position => landed = position);
+                Assert.IsTrue(landed.HasValue, $"Vers le {name} : elle se brise.");
+                Assert.IsTrue(stand.Contains(landed.Value), $"Vers le {name} : elle reste dans le stand ({landed}, stand {stand}).");
+            }
+        }
+
+        [UnityTest]
+        public IEnumerator ThrownCup_Debris_FallToTheGroundThenVanish()
+        {
+            Vector3? landed = null;
+            yield return ThrowACup(Vector3.back, position => landed = position);
+            Assert.IsTrue(landed.HasValue);
+            Debris debris = Object.FindObjectsByType<Debris>().Single();
+            Rigidbody[] shards = debris.GetComponentsInChildren<Rigidbody>();
+            Assert.AreEqual(10, shards.Length);
+
+            yield return new WaitForSeconds(1.3f);
+            Bounds stand = StandBounds();
+            foreach (Rigidbody shard in shards)
+                Assert.IsTrue(stand.Contains(shard.worldCenterOfMass), $"{shard.name} a traversé le décor ({shard.worldCenterOfMass}).");
+            Assert.IsFalse(player.TryGetAimedInterface(out Debris _));
+
+            yield return TestWorld.WaitFor(() => debris == null, 3f, "Les débris s'effacent.");
+        }
+
+        [UnityTest]
+        public IEnumerator ThrownCup_ThroughTheWindow_LandsOnSomethingVisible()
+        {
+            foreach (float side in new[] { -0.7f, -0.3f, 0f, 0.3f, 0.7f })
+            {
+                Vector3? landed = null;
+                yield return ThrowACup(new Vector3(side, 0.05f, 1f), position => landed = position);
+                if (!landed.HasValue)
+                    continue;
+
+                // Du décor visible tout près du point d'impact : les boîtes invisibles du terrain ne la brisent pas en l'air.
+                Vector3 center = landed.Value + Vector3.up * 0.14f;
+                float nearest = Object.FindObjectsByType<MeshFilter>()
+                    .Where(filter => filter.sharedMesh != null && filter.TryGetComponent(out MeshRenderer body) && body.enabled
+                        && body.bounds.SqrDistance(center) < 0.2f && filter.GetComponentInParent<Debris>() == null)
+                    .Select(filter => DistanceToSurface(filter, center))
+                    .DefaultIfEmpty(float.MaxValue).Min();
+                Assert.Less(nearest, 0.4f, $"La tasse se brise dans le vide, à {landed}.");
+            }
+        }
+
+        private static float DistanceToSurface(MeshFilter filter, Vector3 point)
+        {
+            var probe = new GameObject("Probe");
+            probe.transform.SetPositionAndRotation(filter.transform.position, filter.transform.rotation);
+            probe.transform.localScale = filter.transform.lossyScale;
+            MeshCollider surface = probe.AddComponent<MeshCollider>();
+            surface.sharedMesh = filter.sharedMesh;
+            Physics.SyncTransforms();
+            float nearest = float.MaxValue;
+            for (int i = 0; i < 200; i++)
+            {
+                if (surface.Raycast(new Ray(point, Random.onUnitSphere), out RaycastHit hit, 5f))
+                    nearest = Mathf.Min(nearest, hit.distance);
+            }
+
+            Object.DestroyImmediate(probe);
+            return nearest;
+        }
     }
 }
